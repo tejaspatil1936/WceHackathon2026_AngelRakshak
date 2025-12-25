@@ -1,47 +1,47 @@
 import { useNavigate } from "react-router-dom";
-import AlertBellImage from "../assets/AlertBellImage.png"; // Renamed import
+import AlertBellImage from "../assets/AlertBellImage.png";
 
 function AlertBellComponent() {
   const navigate = useNavigate();
 
   const handleSkip = () => {
-    navigate("/accountPage"); // Navigate to the account page
+    navigate("/accountPage");
   };
 
   const handleNext = () => {
-    navigate("/accountPage"); // Navigate to the next page (EmergencyContacts)
+    navigate("/accountPage");
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-rose-400 via-pink-300 to-blue-200 text-rose-900 flex flex-col items-center justify-center text-center p-4 relative">
-      {/* Animated Alert Bell Image */}
+    <div className="min-h-screen bg-[#F8FAFC] text-[#1E293B] flex flex-col items-center justify-center text-center p-6 relative">
+      {/* Image */}
       <img
-        src={AlertBellImage} // Use the renamed variable
+        src={AlertBellImage}
         alt="Alert Bell"
-        className="h-72 mb-4 rounded-lg transform transition-transform duration-700 hover:scale-110 animate__animated animate__zoomIn"
+        className="w-56 h-56 mb-8 rounded-2xl object-contain"
       />
 
-      {/* Heading with animation */}
-      <h2 className="text-3xl font-bold mb-3 animate__animated animate__fadeInDown">
+      {/* Title */}
+      <h2 className="text-2xl font-bold text-[#1E293B] mb-3">
         Alert Bell
       </h2>
 
-      {/* Description with subtle animation */}
-      <p className="text-lg mb-6 opacity-80 animate__animated animate__fadeInUp">
+      {/* Description */}
+      <p className="text-sm text-[#64748B] mb-8 px-4 leading-relaxed">
         Trigger a loud alert sound to draw attention and signal for help in distressing situations.
       </p>
 
-      {/* Animated Buttons */}
-      <div className="absolute bottom-8 flex space-x-44 animate__animated animate__fadeIn">
+      {/* Buttons */}
+      <div className="w-full px-6 flex justify-between fixed bottom-8 left-0 right-0 max-w-md mx-auto">
         <button
           onClick={handleSkip}
-          className="bg-rose-500 hover:bg-rose-600 text-white py-2 px-6 rounded-md transition-all duration-300 ease-in-out transform hover:scale-105"
+          className="text-[#64748B] font-medium text-sm py-2.5 px-6"
         >
           Skip
         </button>
         <button
           onClick={handleNext}
-          className="bg-rose-500 hover:bg-rose-600 text-white py-2 px-6 rounded-md transition-all duration-300 ease-in-out transform hover:scale-105"
+          className="bg-[#6C3CE1] text-white py-2.5 px-8 rounded-xl font-medium text-sm shadow-sm"
         >
           Next
         </button>

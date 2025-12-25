@@ -1,8 +1,8 @@
 import React from "react";
-import { 
-  FaShieldAlt, FaPhone, FaMapMarkerAlt, FaUserShield, FaBullhorn, FaCogs, 
-  FaStreetView, FaAppStore, FaHandRock, FaBalanceScale, FaRunning, FaSearch, 
-  FaLightbulb, FaDoorOpen, FaBell, FaWalking, FaShieldVirus 
+import {
+  FaShieldAlt, FaPhone, FaMapMarkerAlt, FaUserShield, FaBullhorn, FaCogs,
+  FaStreetView, FaAppStore, FaHandRock, FaBalanceScale, FaRunning, FaSearch,
+  FaLightbulb, FaDoorOpen, FaBell, FaWalking, FaShieldVirus
 } from "react-icons/fa";
 import NavBar from "./Navbar";
 
@@ -36,50 +36,45 @@ const SafetyTips = () => {
   return (
     <div>
       <NavBar />
-      <div className="min-h-screen bg-white mt-14 p-6">
-        {/* Safety Tips Section */}
-        <div className="max-w-4xl mx-auto bg-white p-8 rounded-lg shadow-lg">
-          <h1 className="text-3xl font-semibold text-center text-pink-600 mb-6">
+      <div className="min-h-screen bg-[#F8FAFC] pt-20 p-5">
+        <div className="max-w-lg mx-auto">
+          {/* Safety Tips Section */}
+          <h1 className="text-2xl font-bold text-[#1E293B] mb-4">
             Women's Safety Tips
           </h1>
-          <ul className="space-y-6">
+          <div className="space-y-3 mb-8">
             {safetyTips.map((tip, index) => (
-              <li
+              <div
                 key={index}
-                className="p-6 bg-pink-50 border border-pink-300 rounded-lg shadow-sm hover:shadow-md transition-shadow duration-300"
+                className="bg-white rounded-xl border border-[#E2E8F0] p-4 hover:bg-[#F8FAFC] transition-colors"
               >
-                <div className="flex items-center space-x-4">
-                  <div className="text-pink-500 text-3xl">{tip.icon}</div>
-                  <h2 className="text-xl font-medium text-pink-700">{tip.title}</h2>
+                <div className="flex items-center space-x-3 mb-1">
+                  <div className="text-[#6C3CE1] text-lg">{tip.icon}</div>
+                  <h2 className="text-sm font-semibold text-[#1E293B]">{tip.title}</h2>
                 </div>
-                <p className="text-gray-700 mt-2">{tip.content}</p>
-              </li>
+                <p className="text-sm text-[#64748B] ml-8">{tip.content}</p>
+              </div>
             ))}
-          </ul>
-        </div>
+          </div>
 
-        {/* Spacer */}
-        <div className="h-12"></div>
-
-        {/* Self-Defense Tips Section */}
-        <div className="max-w-4xl mx-auto bg-white p-8 rounded-lg shadow-lg">
-          <h1 className="text-3xl font-semibold text-center text-pink-600 mb-6">
-            Self-Defense Tips for Women
+          {/* Self-Defense Tips Section */}
+          <h1 className="text-2xl font-bold text-[#1E293B] mb-4">
+            Self-Defense Tips
           </h1>
-          <ul className="space-y-6">
+          <div className="space-y-3">
             {selfDefenseTips.map((tip, index) => (
-              <li
+              <div
                 key={index}
-                className="p-6 bg-pink-50 border border-pink-300 rounded-lg shadow-sm hover:shadow-md transition-shadow duration-300"
+                className="bg-white rounded-xl border border-[#E2E8F0] p-4 hover:bg-[#F8FAFC] transition-colors"
               >
-                <div className="flex items-center space-x-4">
-                  <div className="text-pink-500 text-3xl">{tip.icon}</div>
-                  <h2 className="text-xl font-medium text-pink-700">{tip.title}</h2>
+                <div className="flex items-center space-x-3 mb-1">
+                  <div className="text-[#6C3CE1] text-lg">{tip.icon}</div>
+                  <h2 className="text-sm font-semibold text-[#1E293B]">{tip.title}</h2>
                 </div>
-                <p className="text-gray-700 mt-2">{tip.content}</p>
-              </li>
+                <p className="text-sm text-[#64748B] ml-8">{tip.content}</p>
+              </div>
             ))}
-          </ul>
+          </div>
         </div>
       </div>
     </div>

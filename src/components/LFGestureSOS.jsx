@@ -1,30 +1,4 @@
-// import React from "react";
-
-// function GestureSOS() {
-//   return (
-//     <div className="min-h-screen bg-gradient-to-b from-blue-800 via-blue-600 to-blue-300 text-white flex flex-col items-center justify-center text-center p-4">
-//       <img
-//         src="https://source.unsplash.com/400x400/?gesture,alert"
-//         alt="Gesture SOS"
-//         className="w-60 h-60 mb-4 rounded-lg shadow-lg"
-//       />
-//       <h2 className="text-3xl font-bold mb-2">Gesture-Based SOS Activation</h2>
-//       <p className="text-lg">
-//         Activate emergency alerts quickly using simple hand gestures, ensuring
-//         immediate assistance when you need it most.
-//       </p>
-//     </div>
-//   );
-// }
-
-// export default GestureSOS;
-
-
-
-
-
 import { useNavigate } from "react-router-dom";
-import 'animate.css'; // Importing animate.css for animations
 import SOS from "../assets/SOS.png"
 
 function LFGestureSOS() {
@@ -39,35 +13,35 @@ function LFGestureSOS() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-rose-400 via-pink-300 to-blue-200 text-rose-900 flex flex-col items-center justify-center text-center p-6 relative overflow-hidden">
-      {/* Animated Image */}
+    <div className="min-h-screen bg-[#F8FAFC] text-[#1E293B] flex flex-col items-center justify-center text-center p-6 relative overflow-hidden">
+      {/* Image */}
       <img
         src={SOS}
         alt="Gesture SOS"
-        className="w-60 h-60 mb-6 rounded-lg  animate__animated animate__zoomIn"
+        className="w-56 h-56 mb-8 rounded-2xl object-contain"
       />
 
       {/* Title */}
-      <h2 className="text-3xl font-bold mb-2 animate__animated animate__fadeInDown">
+      <h2 className="text-2xl font-bold text-[#1E293B] mb-3">
         Gesture-Based SOS Activation
       </h2>
 
       {/* Description */}
-      <p className="text-lg mb-6 animate__animated animate__fadeInUp">
+      <p className="text-sm text-[#64748B] mb-8 px-4 leading-relaxed">
         Activate emergency alerts quickly using simple hand gestures, ensuring immediate assistance when you need it most.
       </p>
 
       {/* Buttons */}
-      <div className="absolute bottom-8 flex space-x-44 animate__animated animate__fadeIn">
+      <div className="w-full px-6 flex justify-between fixed bottom-8 left-0 right-0 max-w-md mx-auto">
         <button
           onClick={handleSkip}
-          className="bg-rose-500 hover:bg-rose-600 text-white py-2 px-6 rounded-md transition transform hover:scale-105 animate__animated animate__fadeIn"
+          className="text-[#64748B] font-medium text-sm py-2.5 px-6"
         >
           Skip
         </button>
         <button
           onClick={handleNext}
-          className="bg-rose-500 hover:bg-rose-600 text-white py-2 px-6 rounded-md transition transform hover:scale-105 animate__animated animate__fadeIn"
+          className="bg-[#6C3CE1] text-white py-2.5 px-8 rounded-xl font-medium text-sm shadow-sm"
         >
           Next
         </button>

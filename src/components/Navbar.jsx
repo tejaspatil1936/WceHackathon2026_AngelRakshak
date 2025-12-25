@@ -9,14 +9,14 @@ const NavBar = () => {
   };
 
   return (
-    <nav className="fixed top-0 left-0 z-10 w-full bg-gray-800 p-2 shadow-md">
+    <nav className="fixed top-0 left-0 z-50 w-full bg-white border-b border-[#E2E8F0] p-4 shadow-sm">
       <div className="flex items-center">
         {/* Back Button */}
-        <button 
-          onClick={handleBackClick} 
-          className="text-white text-lg font-semibold hover:bg-gray-700 p-2 rounded-md focus:outline-none"
+        <button
+          onClick={handleBackClick}
+          className="text-[#1E293B] text-base font-medium hover:bg-[#F1F5F9] p-2 rounded-lg flex items-center gap-1 focus:outline-none transition-colors"
         >
-          &#8592; Back
+          ← Back
         </button>
       </div>
     </nav>

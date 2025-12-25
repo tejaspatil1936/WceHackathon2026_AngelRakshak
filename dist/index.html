@@ -4,9 +4,113 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vite + React</title>
-    <script type="module" crossorigin src="/assets/index-VEKAS0Qc.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-BDPoM7G8.css">
+    <title>Sahayya - Premium Women Safety Platform</title>
+    
+    <!-- Global Tidio Chat Positioning Override -->
+    <style>
+      /* Ultra-high specificity CSS for Tidio positioning */
+      html body #tidio-chat,
+      html body .tidio-chat,
+      html body [data-tidio-chat],
+      html body div[id*="tidio"],
+      html body div[class*="tidio"],
+      html body iframe[src*="tidio"] {
+        position: fixed !important;
+        bottom: 140px !important;
+        right: 20px !important;
+        z-index: 45 !important;
+        transform: scale(1) !important;
+        transform-origin: bottom right !important;
+      }
+      
+      @media (max-width: 640px) {
+        html body #tidio-chat,
+        html body .tidio-chat,
+        html body [data-tidio-chat],
+        html body div[id*="tidio"],
+        html body div[class*="tidio"],
+        html body iframe[src*="tidio"] {
+          bottom: 120px !important;
+          right: 12px !important;
+          transform: scale(0.85) !important;
+        }
+      }
+      
+      @media (max-width: 480px) {
+        html body #tidio-chat,
+        html body .tidio-chat,
+        html body [data-tidio-chat],
+        html body div[id*="tidio"],
+        html body div[class*="tidio"],
+        html body iframe[src*="tidio"] {
+          bottom: 110px !important;
+          right: 10px !important;
+          transform: scale(0.8) !important;
+        }
+      }
+    </style>
+    
+    <!-- Global JavaScript for Tidio positioning -->
+    <script>
+      // Immediate execution function for Tidio positioning
+      (function() {
+        const forcePositionTidio = () => {
+          const selectors = [
+            '#tidio-chat', '.tidio-chat', '[data-tidio-chat]',
+            'div[id*="tidio"]', 'div[class*="tidio"]', 'iframe[src*="tidio"]'
+          ];
+          
+          const getPosition = () => {
+            const width = window.innerWidth;
+            if (width <= 480) return { bottom: '110px', right: '10px', scale: '0.8' };
+            if (width <= 640) return { bottom: '120px', right: '12px', scale: '0.85' };
+            if (width <= 768) return { bottom: '130px', right: '15px', scale: '0.9' };
+            return { bottom: '140px', right: '20px', scale: '1' };
+          };
+          
+          const pos = getPosition();
+          
+          selectors.forEach(selector => {
+            document.querySelectorAll(selector).forEach(el => {
+              if (el) {
+                el.style.cssText += `
+                  position: fixed !important;
+                  bottom: ${pos.bottom} !important;
+                  right: ${pos.right} !important;
+                  z-index: 45 !important;
+                  transform: scale(${pos.scale}) !important;
+                  transform-origin: bottom right !important;
+                `;
+              }
+            });
+          });
+        };
+        
+        // Run immediately and repeatedly
+        forcePositionTidio();
+        setInterval(forcePositionTidio, 1000);
+        
+        // Run on DOM changes
+        if (typeof MutationObserver !== 'undefined') {
+          new MutationObserver(forcePositionTidio).observe(document.body, {
+            childList: true, subtree: true, attributes: true
+          });
+        }
+        
+        // Run on window resize
+        window.addEventListener('resize', forcePositionTidio);
+        
+        // Run when DOM is ready
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', forcePositionTidio);
+        }
+        
+        // Run when window loads
+        window.addEventListener('load', forcePositionTidio);
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-DjaZrUi4.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BO9Y8dTW.css">
   <link rel="manifest" href="/manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="/registerSW.js"></script></head>
   <body>
     <div id="root"></div>

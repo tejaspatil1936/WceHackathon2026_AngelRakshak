@@ -144,45 +144,74 @@ export default function LocationSharing() {
       });
   };
 
-  // Send live location to Telegram
-  const sendLocationToTelegram = () => {
+  // Send live location to Telegram (Both Bots)
+  const sendLocationToTelegram = async () => {
     if (!currentLocation || !route) {
       alert("Location or route not available");
       return;
     }
 
-    const telegramBotToken = "7885100490:AAH_dz4DXJBQhZyQo2VfpoEfhjK5sMwLBEk"; // Your bot token
-    const telegramChatId = "7329742224"; // Your chat ID
-    const telegramApiUrl = `https://api.telegram.org/bot${telegramBotToken}/sendMessage`;
+    // Primary Telegram Bot Configuration
+    const telegramBotToken1 = "7885100490:AAH_dz4DXJBQhZyQo2VfpoEfhjK5sMwLBEk";
+    const telegramChatId1 = "7329742224";
+
+    // Secondary Telegram Bot Configuration
+    const telegramBotToken2 = "7493494950:AAFJYlKs4yw--Pv_gC-CJXVYR7FfprWKbsA";
+    const telegramChatId2 = "7329742224";
 
     const routeInstructions = route.legs[0].steps.map((step) => step.maneuver.instruction).join("\n");
 
-    const message = `
-      🚨 Emergency: User's current location: https://www.google.com/maps?q=${currentLocation.latitude},${currentLocation.longitude}
-      Directions: 
-      ${routeInstructions}
-      Route Path: https://www.google.com/maps/dir/?api=1&origin=${currentLocation.latitude},${currentLocation.longitude}&destination=${destination.latitude},${destination.longitude}
-    `;
+    const message = `🚨 **Emergency Location Share from Sahayya**
+    
+📍 Current Location: https://www.google.com/maps?q=${currentLocation.latitude},${currentLocation.longitude}
 
-    fetch(telegramApiUrl, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        chat_id: telegramChatId,
-        text: message,
-      }),
-    })
-      .then(() => {
-        Toast.show({
-          text: "Location shared to Telegram!",
+🗺️ Route Directions:
+${routeInstructions}
+
+🔗 Full Route: https://www.google.com/maps/dir/?api=1&origin=${currentLocation.latitude},${currentLocation.longitude}&destination=${destination.latitude},${destination.longitude}
+
+⏰ Timestamp: ${new Date().toLocaleString()}`;
+
+    const sendToBot = async (botToken, chatId, botName) => {
+      const telegramApiUrl = `https://api.telegram.org/bot${botToken}/sendMessage`;
+
+      try {
+        const response = await fetch(telegramApiUrl, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            chat_id: chatId,
+            text: message,
+            parse_mode: "Markdown",
+          }),
         });
-      })
-      .catch((error) => {
-        console.error("Error sharing location to Telegram:", error);
-        alert("Failed to share location to Telegram.");
+
+        if (response.ok) {
+          console.log(`Location shared to ${botName} successfully!`);
+        } else {
+          console.error(`Failed to share location to ${botName}`);
+        }
+      } catch (error) {
+        console.error(`Error sharing location to ${botName}:`, error);
+      }
+    };
+
+    try {
+      // Send to both bots simultaneously
+      await Promise.all([
+        sendToBot(telegramBotToken1, telegramChatId1, "Primary Telegram Bot"),
+        sendToBot(telegramBotToken2, telegramChatId2, "Secondary Telegram Bot")
+      ]);
+
+      Toast.show({
+        text: "Location shared to both Telegram bots!",
       });
+    } catch (error) {
+      console.error("Error sharing location to Telegram:", error);
+      alert("Failed to share location to Telegram.");
+    }
   };
 
   // Prepare the path as a GeoJSON object
@@ -202,15 +231,18 @@ export default function LocationSharing() {
     : null;
 
   return (
-    <div>
+    <div className="min-h-screen bg-[#F8FAFC]">
       <NavBar />
-      <div className="p-4 pt-20 bg-gray-100 min-h-screen flex flex-col items-center justify-center">
-        <h1 className="text-2xl font-bold mb-4">Women Safety - Live Location Sharing</h1>
+      <div className="pt-20 pb-8 px-4 flex flex-col items-center">
+        <h1 className="text-2xl font-bold text-[#1E293B] mb-6 text-center">Live Location Sharing</h1>
 
         {loading ? (
-          <p>Fetching location...</p>
+          <div className="flex items-center justify-center h-64">
+            <div className="loader"></div>
+            <span className="ml-3 text-sm text-[#64748B]">Fetching location...</span>
+          </div>
         ) : currentLocation ? (
-          <div className="w-full mb-4 " style={{ height: '550px' }}>
+          <div className="w-full max-w-4xl mb-6 rounded-xl overflow-hidden border border-[#E2E8F0]" style={{ height: 'calc(100vh - 300px)', minHeight: '400px' }}>
             <Map
               initialViewState={{
                 latitude: currentLocation.latitude,
@@ -223,7 +255,7 @@ export default function LocationSharing() {
               onClick={handleLocationSelection}
             >
               <Marker latitude={currentLocation.latitude} longitude={currentLocation.longitude}>
-                <FaMapMarkerAlt className="text-red-500 text-xl" />
+                <FaMapMarkerAlt className="text-[#EF4444] text-xl" />
               </Marker>
 
               {selectedLocation && (
@@ -231,7 +263,7 @@ export default function LocationSharing() {
                   latitude={selectedLocation.latitude}
                   longitude={selectedLocation.longitude}
                 >
-                  <FaMapMarkerAlt className="text-green-500 text-xl" />
+                  <FaMapMarkerAlt className="text-[#6C3CE1] text-xl" />
                 </Marker>
               )}
 
@@ -242,8 +274,8 @@ export default function LocationSharing() {
                     type="line"
                     source="route"
                     paint={{
-                      "line-color": "#007cbf",
-                      "line-width": 5,
+                      "line-color": "#6C3CE1",
+                      "line-width": 4,
                     }}
                   />
                 </Source>
@@ -253,509 +285,37 @@ export default function LocationSharing() {
             </Map>
           </div>
         ) : (
-          <p>Location unavailable.</p>
+          <div className="flex items-center justify-center h-64 text-[#64748B]">
+            <p className="text-sm">Location unavailable. Please enable location permissions.</p>
+          </div>
         )}
 
-        {/* {route && (
-          <div className="absolute bottom-10 left-4 p-2  rounded-lg mb-4">
-            <h3 className="font-bold">Route Information</h3>
-            <p>Distance: {(route.distance / 1000).toFixed(2)} km</p>
-            <p>Duration: {Math.round(route.duration / 60)} min</p>
-          </div>  
-        )} */}
+        {route && (
+          <div className="bg-white rounded-xl border border-[#E2E8F0] p-4 shadow-sm mb-4 w-full max-w-md">
+            <h3 className="font-semibold text-base text-[#1E293B] mb-2">Route Information</h3>
+            <p className="text-sm text-[#64748B]">Distance: {(route.distance / 1000).toFixed(2)} km</p>
+            <p className="text-sm text-[#64748B]">Duration: {Math.round(route.duration / 60)} min</p>
+          </div>
+        )}
 
-        <button
-          onClick={sendLocationToDiscord}
-          className="bg-blue-500 text-white py-2 px-4 rounded-lg hover:bg-blue-600 flex items-center mt-4"
-        >
-          <FaShareAlt className="mr-2" />
-          Share Location to Discord
-        </button>
+        <div className="flex flex-col sm:flex-row gap-3 w-full max-w-md">
+          <button
+            onClick={sendLocationToDiscord}
+            className="bg-[#6C3CE1] hover:bg-[#5B31C7] text-white py-3 px-6 rounded-xl flex items-center justify-center transition-colors text-sm font-medium"
+          >
+            <FaShareAlt className="mr-2" />
+            Share to Discord
+          </button>
 
-        <button
-          onClick={sendLocationToTelegram}
-          className="bg-green-500 text-white py-2 px-4 rounded-lg hover:bg-green-600 flex items-center mt-4"
-        >
-          <FaShareAlt className="mr-2" />
-          Share Location to Telegram
-        </button>
-      
+          <button
+            onClick={sendLocationToTelegram}
+            className="bg-[#6C3CE1] hover:bg-[#5B31C7] text-white py-3 px-6 rounded-xl flex items-center justify-center transition-colors text-sm font-medium"
+          >
+            <FaShareAlt className="mr-2" />
+            Share to Telegram
+          </button>
+        </div>
       </div>
     </div>
   );
 }
-
-
-
-
-
-
-
-
-
-
-
-
-// import { useState, useEffect, useCallback } from "react";
-// import Map, { Marker, NavigationControl, Source, Layer } from "react-map-gl";
-// import { Geolocation } from "@capacitor/geolocation";
-// import { Toast } from "@capacitor/toast";
-// import "mapbox-gl/dist/mapbox-gl.css";
-// import { FaMapMarkerAlt, FaShareAlt } from "react-icons/fa";
-
-// // Replace with your Mapbox token
-// const MAPBOX_TOKEN = "pk.eyJ1IjoidGVqYXMxOTM2IiwiYSI6ImNtNXk1b3p6aTBmN3oycW45anIxeGIyeGYifQ.g8zrtImUGHjJyyp0vn1fmA";
-
-// export default function LocationSharing() {
-//   const [currentLocation, setCurrentLocation] = useState(null);
-//   const [destination, setDestination] = useState(null);
-//   const [route, setRoute] = useState(null);
-//   const [loading, setLoading] = useState(true);
-//   const [selectedLocation, setSelectedLocation] = useState(null);
-//   const [contacts] = useState([]);
-
-//   // Fetch user location on initial render
-//   useEffect(() => {
-//     const fetchLocation = async () => {
-//       try {
-//         const position = await Geolocation.getCurrentPosition();
-//         setCurrentLocation({
-//           latitude: position.coords.latitude,
-//           longitude: position.coords.longitude,
-//         });
-//       } catch (error) {
-//         console.error("Error fetching location:", error);
-//         alert("Failed to fetch location. Please ensure location permissions are enabled.");
-//       } finally {
-//         setLoading(false);
-//       }
-//     };
-
-//     fetchLocation();
-//   }, []);
-
-//   // Fetch route whenever currentLocation or destination is updated
-//   const fetchRoute = useCallback(async () => {
-//     if (!currentLocation || !destination) return;
-
-//     const routeUrl = `https://api.mapbox.com/directions/v5/mapbox/driving/${currentLocation.longitude},${currentLocation.latitude};${destination.longitude},${destination.latitude}?access_token=${MAPBOX_TOKEN}&alternatives=false&geometries=geojson`;
-
-//     try {
-//       const response = await fetch(routeUrl);
-//       const data = await response.json();
-
-//       if (data.routes && data.routes.length > 0) {
-//         setRoute(data.routes[0]); // Set the route details
-//       } else {
-//         alert("No route found");
-//       }
-//     } catch (error) {
-//       console.error("Error fetching route:", error);
-//       alert("Failed to fetch route.");
-//     }
-//   }, [currentLocation, destination]);
-
-//   useEffect(() => {
-//     fetchRoute();
-//   }, [currentLocation, destination, fetchRoute]);
-
-//   // Handle location selection from the map
-//   const handleLocationSelection = (e) => {
-//     const { lngLat } = e;
-//     setSelectedLocation({
-//       latitude: lngLat.lat,
-//       longitude: lngLat.lng,
-//     });
-
-//     // Set the destination as the selected location
-//     setDestination({
-//       latitude: lngLat.lat,
-//       longitude: lngLat.lng,
-//     });
-//   };
-
-//   // Send live location to Discord
-//   const sendLocationToDiscord = () => {
-//     if (!currentLocation || !route) {
-//       alert("Location or route not available");
-//       return;
-//     }
-
-//     const routeInstructions = route.legs[0].steps.map((step) => step.maneuver.instruction).join("\n");
-
-//     // Replace with your Discord webhook URL
-//     const discordWebhookUrl = "https://discord.com/api/webhooks/1329138480764424294/ApXOIfyGBzZHmTwWjMJ5AVXh6C-VCOO6B51wenQq42J-S-mjjMMC8YhMnB0lpBE-U5WB";
-
-//     fetch(discordWebhookUrl, {
-//       method: "POST",
-//       headers: {
-//         "Content-Type": "application/json",
-//       },
-//       body: JSON.stringify({
-//         content: `
-//           Emergency: User's current location: https://www.google.com/maps?q=${currentLocation.latitude},${currentLocation.longitude}
-//           Directions: 
-//           ${routeInstructions}
-//           Route Path: https://www.google.com/maps/dir/?api=1&origin=${currentLocation.latitude},${currentLocation.longitude}&destination=${destination.latitude},${destination.longitude}
-//         `,
-//       }),
-//     })
-//       .then(() => {
-//         Toast.show({
-//           text: "Location shared to Discord!",
-//         });
-//       })
-//       .catch((error) => {
-//         console.error("Error sharing location:", error);
-//         alert("Failed to share location.");
-//       });
-//   };
-
-//   // Prepare the path as a GeoJSON object
-//   const geojsonPath = route
-//     ? {
-//         type: "FeatureCollection",
-//         features: [
-//           {
-//             type: "Feature",
-//             geometry: {
-//               type: "LineString",
-//               coordinates: route.geometry.coordinates, // Use the coordinates from the route API
-//             },
-//           },
-//         ],
-//       }
-//     : null;
-
-//   return (
-//     <div className="p-4 bg-gray-100 min-h-screen flex flex-col items-center justify-center">
-//       <h1 className="text-2xl font-bold mb-4">Women Safety - Live Location Sharing</h1>
-
-//       {loading ? (
-//         <p>Fetching location...</p>
-//       ) : currentLocation ? (
-//         <div className="w-full h-96 mb-4">
-//           <Map
-//             initialViewState={{
-//               latitude: currentLocation.latitude,
-//               longitude: currentLocation.longitude,
-//               zoom: 13,
-//             }}
-//             style={{ width: "100%", height: "100%" }}
-//             mapStyle="mapbox://styles/mapbox/streets-v11"
-//             mapboxAccessToken={MAPBOX_TOKEN}
-//             onClick={handleLocationSelection}
-//           >
-//             <Marker latitude={currentLocation.latitude} longitude={currentLocation.longitude}>
-//               <FaMapMarkerAlt className="text-red-500 text-xl" />
-//             </Marker>
-
-//             {selectedLocation && (
-//               <Marker
-//                 latitude={selectedLocation.latitude}
-//                 longitude={selectedLocation.longitude}
-//               >
-//                 <FaMapMarkerAlt className="text-green-500 text-xl" />
-//               </Marker>
-//             )}
-
-//             {route && geojsonPath && (
-//               <Source id="route" type="geojson" data={geojsonPath}>
-//                 <Layer
-//                   id="route-line"
-//                   type="line"
-//                   source="route"
-//                   paint={{
-//                     "line-color": "#007cbf",
-//                     "line-width": 5,
-//                   }}
-//                 />
-//               </Source>
-//             )}
-
-//             <NavigationControl position="top-left" />
-//           </Map>
-//         </div>
-//       ) : (
-//         <p>Location unavailable.</p>
-//       )}
-
-//       {route && (
-//         <div className="absolute top-4 left-4 p-2 bg-white rounded-lg shadow-md mb-4">
-//           <h3 className="font-bold">Route Information</h3>
-//           <p>Distance: {(route.distance / 1000).toFixed(2)} km</p>
-//           <p>Duration: {Math.round(route.duration / 60)} min</p>
-//         </div>
-//       )}
-
-//       <button
-//         onClick={sendLocationToDiscord}
-//         className="bg-blue-500 text-white py-2 px-4 rounded-lg hover:bg-blue-600 flex items-center"
-//       >
-//         <FaShareAlt className="mr-2" />
-//         Share Location to Discord
-//       </button>
-
-//       <div className="mt-4">
-//         <h2 className="text-lg font-bold">Emergency Contacts</h2>
-//         <ul>
-//           {contacts.map((contact, index) => (
-//             <li key={index}>{contact}</li>
-//           ))}
-//         </ul>
-//       </div>
-//     </div>
-//   );
-// }
-
-
-
-
-
-
-
-
-
-
-// // import { useState, useEffect } from "react";
-// // import Map, { Marker, Popup, NavigationControl, Source, Layer } from "react-map-gl";
-// // import { Geolocation } from "@capacitor/geolocation";
-// // import { Toast } from "@capacitor/toast";
-// // import "mapbox-gl/dist/mapbox-gl.css";
-// // import { FaMapMarkerAlt, FaShareAlt } from "react-icons/fa";
-// // // import mapboxgl from "mapbox-gl";
-
-// // // Replace with your Mapbox token
-// // const MAPBOX_TOKEN = "pk.eyJ1IjoidGVqYXMxOTM2IiwiYSI6ImNtNXk1b3p6aTBmN3oycW45anIxeGIyeGYifQ.g8zrtImUGHjJyyp0vn1fmA"; // Replace with your Mapbox token
-
-// // export default function LocationSharing() {
-// //   const [currentLocation, setCurrentLocation] = useState(null);
-// //   const [destination, setDestination] = useState(null);
-// //   const [route, setRoute] = useState(null);
-// //   const [loading, setLoading] = useState(true);
-// //   const [selectedLocation, setSelectedLocation] = useState(null);
-// //   const [contacts,setContacts] = useState([]);
-// //   const [watchId, setWatchId] = useState(null);
-
-// //   // Fetch initial user location
-// //   useEffect(() => {
-// //     const fetchLocation = async () => {
-// //       try {
-// //         const position = await Geolocation.getCurrentPosition();
-// //         setCurrentLocation({
-// //           latitude: position.coords.latitude,
-// //           longitude: position.coords.longitude,
-// //         });
-// //       } catch (error) {
-// //         console.error("Error fetching location:", error);
-// //         alert("Failed to fetch location. Please ensure location permissions are enabled.");
-// //       } finally {
-// //         setLoading(false);
-// //       }
-// //     };
-
-// //     fetchLocation();
-// //   }, []);
-
-// //   // Start watching the user's location
-// //   useEffect(() => {
-// //     if (currentLocation) {
-// //       const watchLocation = async () => {
-// //         const id = await Geolocation.watchPosition(
-// //           { enableHighAccuracy: true, timeout: 10000, maximumAge: 1000 },
-// //           (position) => {
-// //             const { latitude, longitude } = position.coords;
-// //             setCurrentLocation({ latitude, longitude });
-
-// //             // Send updated location to Firebase
-// //             sendLocationToFirebase(latitude, longitude);
-// //           }
-// //         );
-// //         setWatchId(id);
-// //       };
-
-// //       watchLocation();
-// //     }
-
-// //     // Cleanup on component unmount
-// //     return () => {
-// //       if (watchId) {
-// //         Geolocation.clearWatch({ id: watchId });
-// //       }
-// //     };
-// //   }, [currentLocation]);
-
-// //   // Fetch route whenever currentLocation or destination is updated
-// //   useEffect(() => {
-// //     if (currentLocation && destination) {
-// //       fetchRoute();
-// //     }
-// //   }, [currentLocation, destination]);
-
-// //   // Fetch route from current location to destination
-// //   const fetchRoute = async () => {
-// //     const routeUrl = `https://api.mapbox.com/directions/v5/mapbox/driving/${currentLocation.longitude},${currentLocation.latitude};${destination.longitude},${destination.latitude}?access_token=${MAPBOX_TOKEN}&alternatives=false`;
-
-// //     try {
-// //       const response = await fetch(routeUrl);
-// //       const data = await response.json();
-
-// //       if (data.routes && data.routes.length > 0) {
-// //         setRoute(data.routes[0]);
-// //       } else {
-// //         alert("No route found");
-// //       }
-// //     } catch (error) {
-// //       console.error("Error fetching route:", error);
-// //       alert("Failed to fetch route.");
-// //     }
-// //   };
-
-// //   // Handle location selection from the map
-// //   const handleLocationSelection = (e) => {
-// //     const { lngLat } = e;
-// //     setSelectedLocation({
-// //       latitude: lngLat.lat,
-// //       longitude: lngLat.lng,
-// //     });
-
-// //     // Set the destination as the selected location
-// //     setDestination({
-// //       latitude: lngLat.lat,
-// //       longitude: lngLat.lng,
-// //     });
-// //   };
-
-// //   // Send location to Firebase (which will forward it to Discord)
-// //   const sendLocationToFirebase = async (latitude, longitude) => {
-// //     if (!latitude || !longitude) {
-// //       alert("Location not available");
-// //       return;
-// //     }
-
-// //     // Replace with your Firebase Function endpoint URL
-// //     const firebaseFunctionUrl = "https://us-central1-your-project-id.cloudfunctions.net/sendLocationToDiscord";
-
-// //     try {
-// //       const response = await fetch(firebaseFunctionUrl, {
-// //         method: "POST",
-// //         headers: {
-// //           "Content-Type": "application/json",
-// //         },
-// //         body: JSON.stringify({ latitude, longitude }),
-// //       });
-
-// //       if (response.ok) {
-// //         // Show success message to the user
-// //         Toast.show({
-// //           text: "Location shared to Discord!",
-// //         });
-// //       } else {
-// //         alert("Failed to share location.");
-// //       }
-// //     } catch (error) {
-// //       console.error("Error sharing location:", error);
-// //       alert("Failed to share location.");
-// //     }
-// //   };
-
-// //   // Prepare the path as a GeoJSON object
-// //   const geojsonPath = route ? {
-// //     type: "FeatureCollection",
-// //     features: [
-// //       {
-// //         type: "Feature",
-// //         geometry: {
-// //           type: "LineString",
-// //           coordinates: [
-// //             [currentLocation.longitude, currentLocation.latitude],
-// //             [destination.longitude, destination.latitude],
-// //           ],
-// //         },
-// //       },
-// //     ],
-// //   } : null;
-
-// //   return (
-// //     <div className="p-4 bg-gray-100 min-h-screen flex flex-col items-center justify-center">
-// //       <h1 className="text-2xl font-bold mb-4">Women Safety - Live Location Sharing</h1>
-
-// //       {loading ? (
-// //         <p>Fetching location...</p>
-// //       ) : currentLocation ? (
-// //         <div className="w-full h-96 mb-4">
-// //           <Map
-// //             initialViewState={{
-// //               latitude: currentLocation.latitude,
-// //               longitude: currentLocation.longitude,
-// //               zoom: 13,
-// //             }}
-// //             style={{ width: "100%", height: "100%" }}
-// //             mapStyle="mapbox://styles/mapbox/streets-v11"
-// //             mapboxAccessToken={MAPBOX_TOKEN}
-// //             onClick={handleLocationSelection}
-// //           >
-// //             <Marker latitude={currentLocation.latitude} longitude={currentLocation.longitude}>
-// //               <FaMapMarkerAlt className="text-red-500 text-xl" />
-// //             </Marker>
-
-// //             {selectedLocation && (
-// //               <Marker
-// //                 latitude={selectedLocation.latitude}
-// //                 longitude={selectedLocation.longitude}
-// //               >
-// //                 <FaMapMarkerAlt className="text-green-500 text-xl" />
-// //               </Marker>
-// //             )}
-
-// //             {route && geojsonPath && (
-// //               <Source id="route" type="geojson" data={geojsonPath}>
-// //                 <Layer
-// //                   id="route-line"
-// //                   type="line"
-// //                   source="route"
-// //                   paint={{
-// //                     "line-color": "#007cbf",
-// //                     "line-width": 5,
-// //                   }}
-// //                 />
-// //               </Source>
-// //             )}
-
-// //             {/* Navigation controls for zooming and rotating */}
-// //             <NavigationControl position="top-left" />
-// //           </Map>
-// //         </div>
-// //       ) : (
-// //         <p>Location unavailable.</p>
-// //       )}
-
-// //       {/* Route Information */}
-// //       {route && (
-// //         <div className="absolute top-4 left-4 p-2 bg-white rounded-lg shadow-md mb-4">
-// //           <h3 className="font-bold">Route Information</h3>
-// //           <p>Distance: {route.distance / 1000} km</p>
-// //           <p>Duration: {Math.round(route.duration / 60)} min</p>
-// //         </div>
-// //       )}
-
-// //       {/* Share Location Button */}
-// //       <button
-// //         onClick={() => sendLocationToFirebase(currentLocation.latitude, currentLocation.longitude)}
-// //         className="bg-blue-500 text-white py-2 px-4 rounded-lg hover:bg-blue-600 flex items-center"
-// //       >
-// //         <FaShareAlt className="mr-2" />
-// //         Share Location to Discord
-// //       </button>
-
-// //       <div className="mt-4">
-// //         <h2 className="text-lg font-bold">Emergency Contacts</h2>
-// //         <ul>
-// //           {contacts.map((contact, index) => (
-// //             <li key={index}>{contact}</li>
-// //           ))}
-// //         </ul>
-// //       </div>
-// //     </div>
-// //   );
-// // }

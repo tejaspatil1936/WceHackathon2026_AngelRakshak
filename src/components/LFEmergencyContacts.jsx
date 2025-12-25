@@ -13,35 +13,35 @@ function EmergencyContacts() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-rose-400 via-pink-300 to-blue-200 text-rose-900 flex flex-col items-center justify-center text-center p-6 relative">
-      {/* Emergency contacts image */}
+    <div className="min-h-screen bg-[#F8FAFC] text-[#1E293B] flex flex-col items-center justify-center text-center p-6 relative">
+      {/* Image */}
       <img
         src={EmergencyHelpline}
         alt="Emergency Contacts"
-        className="h-64 mb-4 rounded-lg transform transition-transform duration-700 hover:scale-110 animate__animated animate__zoomIn"
+        className="w-56 h-56 mb-8 rounded-2xl object-contain"
       />
 
-      {/* Heading */}
-      <h2 className="text-3xl font-extrabold mb-3 animate__animated animate__fadeInDown">
+      {/* Title */}
+      <h2 className="text-2xl font-bold text-[#1E293B] mb-3">
         Emergency Contacts
       </h2>
 
       {/* Description */}
-      <p className="text-lg mb-6 opacity-80 animate__animated animate__fadeInUp">
+      <p className="text-sm text-[#64748B] mb-8 px-4 leading-relaxed">
         Access important emergency contacts and helpline numbers at your fingertips.
       </p>
 
       {/* Buttons */}
-      <div className="absolute bottom-8 flex space-x-44 animate__animated animate__fadeIn">
+      <div className="w-full px-6 flex justify-between fixed bottom-8 left-0 right-0 max-w-md mx-auto">
         <button
           onClick={handleSkip}
-          className="bg-rose-500 hover:bg-rose-600 text-white py-2 px-6 rounded-md transition-all duration-300 ease-in-out transform hover:scale-105"
+          className="text-[#64748B] font-medium text-sm py-2.5 px-6"
         >
           Skip
         </button>
         <button
           onClick={handleNext}
-          className="bg-rose-500 hover:bg-rose-600 text-white py-2 px-6 rounded-md transition-all duration-300 ease-in-out transform hover:scale-105"
+          className="bg-[#6C3CE1] text-white py-2.5 px-8 rounded-xl font-medium text-sm shadow-sm"
         >
           Next
         </button>

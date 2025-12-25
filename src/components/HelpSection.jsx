@@ -1,6 +1,6 @@
 import React from "react";
 import { PhoneIcon, MailIcon, QuestionMarkCircleIcon } from "@heroicons/react/solid";
-import NavBar from "../components/Navbar"; // Make sure your NavBar component is correctly imported
+import NavBar from "../components/Navbar";
 
 const faqs = [
   {
@@ -28,67 +28,49 @@ const faqs = [
 const HelpSection = () => {
   return (
     <div>
-      {/* Navbar */}
       <NavBar />
-
-      {/* Main Content */}
-      <div className="min-h-screen bg-pink-50 mt-14 p-6">
-        <div className="max-w-3xl mx-auto bg-white p-8 rounded-xl shadow-lg">
-          <h1 className="text-4xl font-semibold text-center text-pink-700 mb-8">Help & Support</h1>
+      <div className="min-h-screen bg-[#F8FAFC] pt-20 p-5">
+        <div className="max-w-lg mx-auto">
+          <h1 className="text-2xl font-bold text-[#1E293B] mb-6">Help & Support</h1>
 
           {/* FAQs Section */}
-          <div className="space-y-8">
-            <h2 className="text-2xl font-semibold text-pink-600">Frequently Asked Questions</h2>
-            <div className="space-y-6">
+          <div className="space-y-6">
+            <h2 className="text-lg font-semibold text-[#1E293B]">Frequently Asked Questions</h2>
+            <div className="space-y-3">
               {faqs.map((faq, index) => (
                 <div
                   key={index}
-                  className="p-6 border border-pink-200 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300"
+                  className="bg-white rounded-xl border border-[#E2E8F0] p-4 hover:bg-[#F8FAFC] transition-colors"
                 >
-                  <div className="flex items-start mb-4">
-                    <QuestionMarkCircleIcon className="h-8 w-8 text-pink-500 mr-4" />
-                    <h3 className="text-xl font-medium text-gray-800">{faq.question}</h3>
+                  <div className="flex items-start mb-2">
+                    <QuestionMarkCircleIcon className="h-5 w-5 text-[#6C3CE1] mr-3 mt-0.5 flex-shrink-0" />
+                    <h3 className="text-sm font-medium text-[#1E293B]">{faq.question}</h3>
                   </div>
-                  <p className="text-gray-700 leading-relaxed">{faq.answer}</p>
+                  <p className="text-sm text-[#64748B] ml-8 leading-relaxed">{faq.answer}</p>
                 </div>
               ))}
             </div>
           </div>
 
           {/* Contact Section */}
-          <div className="mt-12">
-            <h2 className="text-2xl font-semibold text-pink-600 mb-6">Need More Help?</h2>
-            <p className="text-gray-700 mb-6">
+          <div className="mt-8">
+            <h2 className="text-lg font-semibold text-[#1E293B] mb-4">Need More Help?</h2>
+            <p className="text-sm text-[#64748B] mb-4">
               For urgent matters, please contact our support team directly:
             </p>
-            <div className="space-y-6">
-              <div className="flex items-center">
-                <MailIcon className="h-7 w-7 text-pink-500 mr-4" />
-                <p className="text-lg font-medium text-gray-800">support@womensafetyapp.com</p>
+            <div className="space-y-3">
+              <div className="flex items-center bg-white rounded-xl border border-[#E2E8F0] p-4">
+                <MailIcon className="h-5 w-5 text-[#6C3CE1] mr-3" />
+                <p className="text-sm font-medium text-[#1E293B]">support@womensafetyapp.com</p>
               </div>
-              <div className="flex items-center">
-                <PhoneIcon className="h-7 w-7 text-pink-500 mr-4" />
-                <p className="text-lg font-medium text-gray-800">+1 (800) 123-4567</p>
+              <div className="flex items-center bg-white rounded-xl border border-[#E2E8F0] p-4">
+                <PhoneIcon className="h-5 w-5 text-[#6C3CE1] mr-3" />
+                <p className="text-sm font-medium text-[#1E293B]">+1 (800) 123-4567</p>
               </div>
             </div>
           </div>
         </div>
       </div>
-
-      {/* Mobile Responsiveness */}
-      <style jsx>{`
-        @media (max-width: 640px) {
-          h1 {
-            font-size: 2rem;
-          }
-          h2 {
-            font-size: 1.75rem;
-          }
-          .p-6 {
-            padding: 1.5rem;
-          }
-        }
-      `}</style>
     </div>
   );
 };

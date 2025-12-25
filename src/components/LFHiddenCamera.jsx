@@ -5,43 +5,43 @@ function HiddenCamera() {
   const navigate = useNavigate();
 
   const handleSkip = () => {
-    navigate("/accountPage"); // Navigate to the home page (SplashScreen)
+    navigate("/accountPage");
   };
 
   const handleNext = () => {
-    navigate("/alert-bell"); // Navigate to the next page (Live Audio)
+    navigate("/alert-bell");
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-rose-400 via-pink-300 to-blue-200 text-rose-900 flex flex-col items-center justify-center text-center p-6 relative">
-      {/* Animated Hidden Camera Image */}
+    <div className="min-h-screen bg-[#F8FAFC] text-[#1E293B] flex flex-col items-center justify-center text-center p-6 relative">
+      {/* Image */}
       <img
         src={HiddenCameraImage}
         alt="Hidden Camera"
-        className="h-64 mb-4 rounded-lg animate__animated animate__zoomIn"
+        className="w-56 h-56 mb-8 rounded-2xl object-contain"
       />
 
-      {/* Animated Title */}
-      <h2 className="text-3xl font-extrabold mb-3 animate__animated animate__fadeInDown">
+      {/* Title */}
+      <h2 className="text-2xl font-bold text-[#1E293B] mb-3">
         Hidden Camera
       </h2>
 
-      {/* Animated Description */}
-      <p className="text-lg mb-6 opacity-80 animate__animated animate__fadeInUp">
+      {/* Description */}
+      <p className="text-sm text-[#64748B] mb-8 px-4 leading-relaxed">
         Record videos discreetly using the hidden camera feature for gathering evidence when needed.
       </p>
 
-      {/* Animated Buttons */}
-      <div className="absolute bottom-8 flex space-x-44 animate__animated animate__fadeIn">
+      {/* Buttons */}
+      <div className="w-full px-6 flex justify-between fixed bottom-8 left-0 right-0 max-w-md mx-auto">
         <button
           onClick={handleSkip}
-          className="bg-rose-500 hover:bg-rose-600 text-white py-2 px-6 rounded-md transition-all duration-300 ease-in-out transform hover:scale-105"
+          className="text-[#64748B] font-medium text-sm py-2.5 px-6"
         >
           Skip
         </button>
         <button
           onClick={handleNext}
-          className="bg-rose-500 hover:bg-rose-600 text-white py-2 px-6 rounded-md transition-all duration-300 ease-in-out transform hover:scale-105"
+          className="bg-[#6C3CE1] text-white py-2.5 px-8 rounded-xl font-medium text-sm shadow-sm"
         >
           Next
         </button>

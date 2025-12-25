@@ -34,54 +34,50 @@ export default function RecordingHistory() {
   return (
     <div>
       <NavBar />
-      <div className="min-h-screen bg-gray-50 p-4 md:p-20">
-        <h1 className="text-3xl font-semibold text-center mb-10 text-gray-800">Recording History</h1>
+      <div className="min-h-screen bg-[#F8FAFC] pt-20 p-5">
+        <div className="max-w-lg mx-auto">
+          <h1 className="text-2xl font-bold text-[#1E293B] mb-6">Recording History</h1>
 
-        {recordings.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {recordings.map((recording, index) => (
-              <div
-                key={recording.id || index}
-                className="bg-white shadow-lg rounded-lg p-6 flex flex-col justify-between transition-all hover:shadow-xl"
-              >
-                <video
-                  src={recording.blobUrl}
-                  controls
-                  className="w-full h-48 rounded-md mb-4 object-cover"
-                  alt={`Recording ${index + 1}`}
+          {recordings.length > 0 ? (
+            <div className="space-y-4">
+              {recordings.map((recording, index) => (
+                <div
+                  key={recording.id || index}
+                  className="bg-white rounded-xl border border-[#E2E8F0] p-4 shadow-sm"
                 >
-                  Your browser does not support video playback.
-                </video>
-                <div className="flex justify-between items-center mt-auto">
-                  <button
-                    onClick={() => handleDownload(recording.blobUrl, `recording-${index + 1}.webm`)}
-                    className="text-blue-600 hover:text-blue-800 flex items-center transition-colors"
-                    aria-label={`Download Recording ${index + 1}`}
+                  <video
+                    src={recording.blobUrl}
+                    controls
+                    className="w-full h-48 rounded-lg mb-4 object-cover bg-black"
+                    alt={`Recording ${index + 1}`}
                   >
-                    <Download className="w-5 h-5 mr-1" /> Download
-                  </button>
-                  <button
-                    onClick={() => handleDelete(index)}
-                    className="text-red-600 hover:text-red-800 flex items-center transition-colors"
-                    aria-label={`Delete Recording ${index + 1}`}
-                  >
-                    <Trash className="w-5 h-5 mr-1" /> Delete
-                  </button>
+                    Your browser does not support video playback.
+                  </video>
+                  <div className="flex justify-between items-center">
+                    <button
+                      onClick={() => handleDownload(recording.blobUrl, `recording-${index + 1}.webm`)}
+                      className="text-[#6C3CE1] hover:text-[#5B31C7] flex items-center text-sm font-medium transition-colors"
+                      aria-label={`Download Recording ${index + 1}`}
+                    >
+                      <Download className="w-4 h-4 mr-1" /> Download
+                    </button>
+                    <button
+                      onClick={() => handleDelete(index)}
+                      className="text-[#EF4444] hover:text-[#DC2626] flex items-center text-sm font-medium transition-colors"
+                      aria-label={`Delete Recording ${index + 1}`}
+                    >
+                      <Trash className="w-4 h-4 mr-1" /> Delete
+                    </button>
+                  </div>
                 </div>
-              </div>
-            ))}
-          </div>
-        ) : (
-          <div className="text-center">
-            <p className="text-gray-600">No recordings found.</p>
-            <a
-              href="/record"
-              className="text-blue-600 hover:underline mt-4 inline-block"
-            >
-              Start recording now
-            </a>
-          </div>
-        )}
+              ))}
+            </div>
+          ) : (
+            <div className="text-center mt-12">
+              <p className="text-[#64748B] text-sm">No recordings found.</p>
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );
