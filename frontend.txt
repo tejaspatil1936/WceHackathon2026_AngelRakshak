@@ -1,0 +1,1576 @@
+<!-- Welcome to SafeHer -->
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SafeHer - Welcome</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-container-lowest": "#000000",
+                        "on-secondary-container": "#d7c8ff",
+                        "inverse-on-surface": "#55545b",
+                        "error-dim": "#d53d18",
+                        "tertiary": "#ff794b",
+                        "on-tertiary-container": "#2b0700",
+                        "secondary": "#a88cfb",
+                        "outline": "#76747b",
+                        "on-primary": "#64000e",
+                        "primary-dim": "#ff706f",
+                        "surface-container-low": "#131319",
+                        "tertiary-container": "#fa622c",
+                        "on-secondary-fixed-variant": "#593ca6",
+                        "surface-container-highest": "#25252d",
+                        "primary": "#ff8d8a",
+                        "tertiary-fixed-dim": "#ff7d52",
+                        "on-primary-fixed-variant": "#60000d",
+                        "on-surface-variant": "#acaab1",
+                        "tertiary-dim": "#ff7344",
+                        "background": "#0e0e13",
+                        "surface-container": "#19191f",
+                        "surface-tint": "#ff8d8a",
+                        "secondary-dim": "#a88cfb",
+                        "primary-fixed": "#ff7574",
+                        "on-secondary-fixed": "#3c1989",
+                        "error": "#ff7351",
+                        "surface-dim": "#0e0e13",
+                        "primary-fixed-dim": "#f56364",
+                        "on-tertiary": "#461000",
+                        "on-surface": "#f9f5fd",
+                        "on-error-container": "#ffd2c8",
+                        "surface-container-high": "#1f1f26",
+                        "on-secondary": "#260069",
+                        "secondary-fixed": "#d8caff",
+                        "secondary-container": "#4f319c",
+                        "tertiary-fixed": "#ff9471",
+                        "inverse-surface": "#fcf8ff",
+                        "on-tertiary-fixed": "#330900",
+                        "on-background": "#f9f5fd",
+                        "on-primary-fixed": "#000000",
+                        "primary-container": "#ff7574",
+                        "surface-bright": "#2c2b33",
+                        "secondary-fixed-dim": "#ccbaff",
+                        "on-primary-container": "#4e0009",
+                        "error-container": "#b92902",
+                        "inverse-primary": "#ae3035",
+                        "surface": "#0e0e13",
+                        "on-error": "#450900",
+                        "on-tertiary-fixed-variant": "#6d1d00",
+                        "surface-variant": "#25252d",
+                        "outline-variant": "#48474d"
+                    },
+                    fontFamily: {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .signature-gradient {
+            background: linear-gradient(135deg, #ff8d8a 0%, #ff794b 100%);
+        }
+        .lavender-gradient {
+            background: linear-gradient(135deg, #a88cfb 0%, #d8caff 100%);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(20px);
+        }
+        body {
+            background-color: #0A0A0F; /* Mandated specific background */
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body text-on-surface flex flex-col min-h-screen">
+<!-- Immersive Background Blobs -->
+<div class="fixed top-[-10%] right-[-10%] w-[300px] h-[300px] rounded-full bg-primary/10 blur-[100px] pointer-events-none"></div>
+<div class="fixed bottom-[-5%] left-[-10%] w-[400px] h-[400px] rounded-full bg-secondary/10 blur-[120px] pointer-events-none"></div>
+<main class="flex-grow flex flex-col items-center justify-between px-10 py-16 relative z-10">
+<!-- Top Section: Branding -->
+<div class="flex flex-col items-center space-y-6 mt-12">
+<!-- App Logo Component -->
+<div class="relative flex items-center justify-center w-[80px] h-[80px] rounded-full lavender-gradient shadow-[0_0_40px_rgba(168,140,251,0.25)]">
+<span class="material-symbols-outlined text-on-secondary text-4xl" data-icon="shield" style="font-variation-settings: 'FILL' 1;">shield</span>
+<!-- Heartbeat line visual placeholder -->
+<div class="absolute bottom-4 w-10 h-3 opacity-60">
+<svg fill="none" viewbox="0 0 40 12" xmlns="http://www.w3.org/2000/svg">
+<path d="M0 6H8L12 2L16 10L20 6H40" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+</div>
+<div class="text-center space-y-2">
+<h1 class="font-headline text-4xl font-extrabold tracking-tight text-on-surface">SafeHer</h1>
+<p class="font-body text-on-surface-variant text-base">Your safety, verified</p>
+</div>
+</div>
+<!-- Middle Section: Feature Pills (Stacked) -->
+<div class="w-full space-y-4 max-w-sm">
+<!-- Feature 1 -->
+<div class="glass-card rounded-lg p-5 flex items-center space-x-4">
+<div class="flex items-center justify-center w-10 h-10 rounded-full bg-secondary/20">
+<span class="material-symbols-outlined text-secondary" data-icon="shield">shield</span>
+</div>
+<span class="font-headline font-semibold text-on-surface text-lg">Route Protection</span>
+</div>
+<!-- Feature 2 -->
+<div class="glass-card rounded-lg p-5 flex items-center space-x-4">
+<div class="flex items-center justify-center w-10 h-10 rounded-full bg-secondary/20">
+<span class="material-symbols-outlined text-secondary" data-icon="video_camera_front">video_camera_front</span>
+</div>
+<span class="font-headline font-semibold text-on-surface text-lg">Live Evidence</span>
+</div>
+<!-- Feature 3 -->
+<div class="glass-card rounded-lg p-5 flex items-center space-x-4">
+<div class="flex items-center justify-center w-10 h-10 rounded-full bg-secondary/20">
+<span class="material-symbols-outlined text-secondary" data-icon="lock">lock</span>
+</div>
+<span class="font-headline font-semibold text-on-surface text-lg">Blockchain Proof</span>
+</div>
+</div>
+<!-- Bottom Section: CTAs and Footer -->
+<div class="w-full max-w-sm flex flex-col items-center space-y-8">
+<!-- Get Started Button -->
+<button class="w-full py-5 signature-gradient rounded-xl shadow-[0_12px_24px_rgba(255,141,138,0.2)] active:scale-95 transition-transform duration-200">
+<span class="font-headline font-bold text-on-primary-fixed text-lg">Get Started</span>
+</button>
+<!-- Footer Text -->
+<p class="font-body text-[10px] tracking-widest uppercase text-outline font-medium">
+                Your data stays yours. Always.
+            </p>
+</div>
+</main>
+<!-- Visual Texture Layer (Optional Noise or Grid) -->
+<div class="fixed inset-0 pointer-events-none opacity-[0.03]" data-alt="Subtle carbon fiber texture overlay" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCKLzua9rmzg0ojjIlPOxwT33tnbQtxPOROjPopoVkhFf27iESkI2XjEFPD4HH3OjY80zCXx1M7x1VuubK9kviUpolsNUFXY_mEJeKgmZTJQYW6nMD9fgJ8VQna0zQezML7Q1dvY7Ue2urbRx7CnF4k1KEfAsrNHdeCae0Qzfkf2a9VrDHNqDx0s3NGj7D7wj1l3in83czWlPRjRAZcQCj62tAIIvGoRHgrQrN_NGRe9Dq4zD9cLnfx5reIypGOlZDCmSd9DE06hON1');"></div>
+</body></html>
+
+<!-- OTP Verification -->
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>OTP Verification - Guardian's Glow</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-container-lowest": "#000000",
+              "on-secondary-container": "#d7c8ff",
+              "inverse-on-surface": "#55545b",
+              "error-dim": "#d53d18",
+              "tertiary": "#ff794b",
+              "on-tertiary-container": "#2b0700",
+              "secondary": "#a88cfb",
+              "outline": "#76747b",
+              "on-primary": "#64000e",
+              "primary-dim": "#ff706f",
+              "surface-container-low": "#131319",
+              "tertiary-container": "#fa622c",
+              "on-secondary-fixed-variant": "#593ca6",
+              "surface-container-highest": "#25252d",
+              "primary": "#ff8d8a",
+              "tertiary-fixed-dim": "#ff7d52",
+              "on-primary-fixed-variant": "#60000d",
+              "on-surface-variant": "#acaab1",
+              "tertiary-dim": "#ff7344",
+              "background": "#0e0e13",
+              "surface-container": "#19191f",
+              "surface-tint": "#ff8d8a",
+              "secondary-dim": "#a88cfb",
+              "primary-fixed": "#ff7574",
+              "on-secondary-fixed": "#3c1989",
+              "error": "#ff7351",
+              "surface-dim": "#0e0e13",
+              "primary-fixed-dim": "#f56364",
+              "on-tertiary": "#461000",
+              "on-surface": "#f9f5fd",
+              "on-error-container": "#ffd2c8",
+              "surface-container-high": "#1f1f26",
+              "on-secondary": "#260069",
+              "secondary-fixed": "#d8caff",
+              "secondary-container": "#4f319c",
+              "tertiary-fixed": "#ff9471",
+              "inverse-surface": "#fcf8ff",
+              "on-tertiary-fixed": "#330900",
+              "on-background": "#f9f5fd",
+              "on-primary-fixed": "#000000",
+              "primary-container": "#ff7574",
+              "surface-bright": "#2c2b33",
+              "secondary-fixed-dim": "#ccbaff",
+              "on-primary-container": "#4e0009",
+              "error-container": "#b92902",
+              "inverse-primary": "#ae3035",
+              "surface": "#0e0e13",
+              "on-error": "#450900",
+              "on-tertiary-fixed-variant": "#6d1d00",
+              "surface-variant": "#25252d",
+              "outline-variant": "#48474d"
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0A0A0F;
+            font-family: 'Inter', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .active-glow {
+            box-shadow: 0 0 15px rgba(168, 140, 251, 0.3);
+        }
+        .signature-gradient {
+            background: linear-gradient(135deg, #FF8D8A 0%, #FF794B 100%);
+        }
+        .editorial-shadow {
+            box-shadow: 0 20px 40px rgba(255, 141, 138, 0.06);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-surface antialiased min-h-screen flex flex-col overflow-x-hidden">
+<!-- Background Organic Blob -->
+<div class="fixed -top-24 -right-24 w-96 h-96 bg-primary/10 rounded-full blur-[100px] pointer-events-none"></div>
+<div class="fixed top-1/2 -left-48 w-80 h-80 bg-secondary/5 rounded-full blur-[80px] pointer-events-none"></div>
+<!-- Main Canvas -->
+<main class="relative z-10 flex-1 flex flex-col max-w-md mx-auto w-full px-8 pt-12 pb-10">
+<!-- Header Section -->
+<header class="mb-12">
+<button class="w-12 h-12 flex items-center justify-center rounded-full bg-surface-container-highest/50 backdrop-blur-md transition-all active:scale-95 mb-10">
+<span class="material-symbols-outlined text-on-surface">arrow_back</span>
+</button>
+<h1 class="font-headline text-4xl font-extrabold tracking-tight text-on-surface mb-3">
+                Enter the code
+            </h1>
+<p class="font-body text-on-surface-variant text-lg leading-relaxed">
+                Sent to <span class="text-on-surface font-medium">+91 98765 43210</span>
+</p>
+</header>
+<!-- OTP Input Section -->
+<section class="mb-8">
+<div class="flex justify-between gap-3">
+<!-- Box 1 (Active) -->
+<div class="w-[48px] h-[56px] glass-card rounded-lg flex items-center justify-center border border-secondary active-glow ring-2 ring-secondary/20">
+<span class="text-2xl font-bold font-headline text-on-surface">4</span>
+</div>
+<!-- Box 2 -->
+<div class="w-[48px] h-[56px] glass-card rounded-lg flex items-center justify-center border border-outline-variant/15">
+<span class="text-2xl font-bold font-headline text-on-surface">8</span>
+</div>
+<!-- Box 3 -->
+<div class="w-[48px] h-[56px] glass-card rounded-lg flex items-center justify-center border border-outline-variant/15">
+<span class="text-2xl font-bold font-headline text-on-surface">2</span>
+</div>
+<!-- Box 4 -->
+<div class="w-[48px] h-[56px] glass-card rounded-lg flex items-center justify-center border border-outline-variant/15">
+<span class="text-2xl font-bold font-headline text-on-surface"></span>
+</div>
+<!-- Box 5 -->
+<div class="w-[48px] h-[56px] glass-card rounded-lg flex items-center justify-center border border-outline-variant/15">
+<span class="text-2xl font-bold font-headline text-on-surface"></span>
+</div>
+<!-- Box 6 -->
+<div class="w-[48px] h-[56px] glass-card rounded-lg flex items-center justify-center border border-outline-variant/15">
+<span class="text-2xl font-bold font-headline text-on-surface"></span>
+</div>
+</div>
+</section>
+<!-- Timer & Resend -->
+<section class="flex flex-col items-center mb-auto">
+<p class="font-body text-outline text-sm tracking-wide">
+                Resend code in <span class="text-secondary font-semibold">0:28</span>
+</p>
+</section>
+<!-- Action Footer -->
+<footer class="mt-10">
+<!-- Pulsating Glow behind button -->
+<div class="relative group">
+<div class="absolute -inset-1 signature-gradient rounded-full blur-xl opacity-20 group-hover:opacity-40 transition-opacity"></div>
+<button class="relative w-full py-5 signature-gradient rounded-full shadow-2xl transition-all active:scale-[0.98] duration-200 editorial-shadow">
+<span class="font-headline font-bold text-on-primary-fixed tracking-tight text-lg">
+                        Verify
+                    </span>
+</button>
+</div>
+<!-- Safe State Text Texture -->
+<div class="mt-8 flex items-center justify-center gap-2 opacity-60">
+<span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<span class="text-[10px] font-label uppercase tracking-[0.15em] text-on-surface-variant font-semibold">Secure Encryption Active</span>
+</div>
+</footer>
+</main>
+<!-- Content for visually impaired/accessibility -->
+<div class="sr-only">
+        OTP Verification screen. Enter the 6-digit code sent to your mobile device to continue your onboarding journey.
+    </div>
+</body></html>
+
+<!-- Phone Verification -->
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Onboarding - Phone Number</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "surface-container-lowest": "#000000",
+                "on-secondary-container": "#d7c8ff",
+                "inverse-on-surface": "#55545b",
+                "error-dim": "#d53d18",
+                "tertiary": "#ff794b",
+                "on-tertiary-container": "#2b0700",
+                "secondary": "#a88cfb",
+                "outline": "#76747b",
+                "on-primary": "#64000e",
+                "primary-dim": "#ff706f",
+                "surface-container-low": "#131319",
+                "tertiary-container": "#fa622c",
+                "on-secondary-fixed-variant": "#593ca6",
+                "surface-container-highest": "#25252d",
+                "primary": "#ff8d8a",
+                "tertiary-fixed-dim": "#ff7d52",
+                "on-primary-fixed-variant": "#60000d",
+                "on-surface-variant": "#acaab1",
+                "tertiary-dim": "#ff7344",
+                "background": "#0e0e13",
+                "surface-container": "#19191f",
+                "surface-tint": "#ff8d8a",
+                "secondary-dim": "#a88cfb",
+                "primary-fixed": "#ff7574",
+                "on-secondary-fixed": "#3c1989",
+                "error": "#ff7351",
+                "surface-dim": "#0e0e13",
+                "primary-fixed-dim": "#f56364",
+                "on-tertiary": "#461000",
+                "on-surface": "#f9f5fd",
+                "on-error-container": "#ffd2c8",
+                "surface-container-high": "#1f1f26",
+                "on-secondary": "#260069",
+                "secondary-fixed": "#d8caff",
+                "secondary-container": "#4f319c",
+                "tertiary-fixed": "#ff9471",
+                "inverse-surface": "#fcf8ff",
+                "on-tertiary-fixed": "#330900",
+                "on-background": "#f9f5fd",
+                "on-primary-fixed": "#000000",
+                "primary-container": "#ff7574",
+                "surface-bright": "#2c2b33",
+                "secondary-fixed-dim": "#ccbaff",
+                "on-primary-container": "#4e0009",
+                "error-container": "#b92902",
+                "inverse-primary": "#ae3035",
+                "surface": "#0e0e13",
+                "on-error": "#450900",
+                "on-tertiary-fixed-variant": "#6d1d00",
+                "surface-variant": "#25252d",
+                "outline-variant": "#48474d"
+              },
+              fontFamily: {
+                "headline": ["Plus Jakarta Sans"],
+                "body": ["Inter"],
+                "label": ["Inter"]
+              },
+              borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+            },
+          },
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .signature-gradient {
+            background: linear-gradient(135deg, #FF8D8A 0%, #FF794B 100%);
+        }
+        .editorial-shadow {
+            box-shadow: 0 0 40px rgba(255, 141, 138, 0.06);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body selection:bg-primary selection:text-on-primary-fixed min-h-screen flex flex-col overflow-x-hidden">
+<!-- Ambient Background Blobs -->
+<div class="fixed -top-24 -left-24 w-96 h-96 bg-primary/10 rounded-full blur-[100px] -z-10"></div>
+<div class="fixed top-1/2 -right-24 w-80 h-80 bg-secondary/5 rounded-full blur-[80px] -z-10"></div>
+<!-- Main Canvas -->
+<main class="flex-1 flex flex-col px-8 pt-12 max-w-lg mx-auto w-full">
+<!-- Back Action -->
+<nav class="mb-12">
+<button class="flex items-center justify-center w-12 h-12 rounded-full surface-container-highest text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+</nav>
+<!-- Editorial Header -->
+<section class="mb-14">
+<h1 class="font-headline text-4xl font-extrabold tracking-tight text-on-surface mb-4 leading-tight">
+                What's your number?
+            </h1>
+<p class="text-on-surface-variant text-lg leading-relaxed max-w-[80%]">
+                We'll send you a verification code to secure your account.
+            </p>
+</section>
+<!-- Input Section -->
+<section class="space-y-6 flex-1">
+<div class="flex gap-4">
+<!-- Country Picker -->
+<button class="glass-card h-[72px] w-[92px] flex items-center justify-center gap-2 rounded-lg border border-outline-variant/15 hover:border-outline-variant/40 transition-all active:scale-95">
+<span class="text-xl">🇮🇳</span>
+<span class="font-headline font-bold text-on-surface">+91</span>
+</button>
+<!-- Phone Input Field -->
+<div class="flex-1 relative group">
+<input class="w-full h-[72px] bg-surface-container-lowest glass-card border border-outline-variant/15 rounded-lg px-6 font-headline text-lg font-medium text-on-surface placeholder:text-outline focus:outline-none focus:ring-0 focus:border-secondary/60 transition-all editorial-shadow" placeholder="Phone number" type="tel"/>
+</div>
+</div>
+<!-- Primary Action -->
+<div class="pt-4">
+<button class="signature-gradient w-full h-[64px] rounded-full flex items-center justify-center gap-3 text-on-primary-fixed font-headline font-extrabold text-lg shadow-[0_8px_30px_rgba(255,141,138,0.3)] active:scale-[0.98] transition-all hover:opacity-90">
+                    Send OTP
+                    <span class="material-symbols-outlined text-xl" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</section>
+<!-- Footer Legal -->
+<footer class="py-10">
+<p class="text-[12px] text-center text-on-surface-variant/60 leading-relaxed font-medium">
+                By continuing, you agree to our 
+                <a class="text-secondary hover:underline transition-all" href="#">Terms</a> 
+                and 
+                <a class="text-secondary hover:underline transition-all" href="#">Privacy Policy</a>.
+            </p>
+</footer>
+</main>
+<!-- Contextual Pulse Element (Background decoration for safety vibe) -->
+<div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full h-1/4 bg-gradient-to-t from-primary/5 to-transparent pointer-events-none -z-10"></div>
+</body></html>
+
+<!-- Profile Setup -->
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Profile Setup - Onboarding</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-container-lowest": "#000000",
+                        "on-secondary-container": "#d7c8ff",
+                        "inverse-on-surface": "#55545b",
+                        "error-dim": "#d53d18",
+                        "tertiary": "#ff794b",
+                        "on-tertiary-container": "#2b0700",
+                        "secondary": "#a88cfb",
+                        "outline": "#76747b",
+                        "on-primary": "#64000e",
+                        "primary-dim": "#ff706f",
+                        "surface-container-low": "#131319",
+                        "tertiary-container": "#fa622c",
+                        "on-secondary-fixed-variant": "#593ca6",
+                        "surface-container-highest": "#25252d",
+                        "primary": "#ff8d8a",
+                        "tertiary-fixed-dim": "#ff7d52",
+                        "on-primary-fixed-variant": "#60000d",
+                        "on-surface-variant": "#acaab1",
+                        "tertiary-dim": "#ff7344",
+                        "background": "#0e0e13",
+                        "surface-container": "#19191f",
+                        "surface-tint": "#ff8d8a",
+                        "secondary-dim": "#a88cfb",
+                        "primary-fixed": "#ff7574",
+                        "on-secondary-fixed": "#3c1989",
+                        "error": "#ff7351",
+                        "surface-dim": "#0e0e13",
+                        "primary-fixed-dim": "#f56364",
+                        "on-tertiary": "#461000",
+                        "on-surface": "#f9f5fd",
+                        "on-error-container": "#ffd2c8",
+                        "surface-container-high": "#1f1f26",
+                        "on-secondary": "#260069",
+                        "secondary-fixed": "#d8caff",
+                        "secondary-container": "#4f319c",
+                        "tertiary-fixed": "#ff9471",
+                        "inverse-surface": "#fcf8ff",
+                        "on-tertiary-fixed": "#330900",
+                        "on-background": "#f9f5fd",
+                        "on-primary-fixed": "#000000",
+                        "primary-container": "#ff7574",
+                        "surface-bright": "#2c2b33",
+                        "secondary-fixed-dim": "#ccbaff",
+                        "on-primary-container": "#4e0009",
+                        "error-container": "#b92902",
+                        "inverse-primary": "#ae3035",
+                        "surface": "#0e0e13",
+                        "on-error": "#450900",
+                        "on-tertiary-fixed-variant": "#6d1d00",
+                        "surface-variant": "#25252d",
+                        "outline-variant": "#48474d"
+                    },
+                    fontFamily: {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #0e0e13;
+            color: #f9f5fd;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .font-plus-jakarta { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .signature-gradient {
+            background: linear-gradient(135deg, #ff8d8a 0%, #ff794b 100%);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .pulse-bg {
+            position: fixed;
+            top: -10%;
+            right: -10%;
+            width: 80%;
+            height: 60%;
+            background: radial-gradient(circle, rgba(255, 141, 138, 0.08) 0%, transparent 70%);
+            z-index: -1;
+            filter: blur(60px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen flex flex-col justify-between overflow-hidden">
+<div class="pulse-bg"></div>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex flex-col px-8 pt-16 pb-8 max-w-lg mx-auto w-full">
+<!-- Header Section -->
+<header class="mb-10">
+<h1 class="font-plus-jakarta text-5xl font-extrabold tracking-tight text-on-surface mb-3 leading-tight">
+                Almost there
+            </h1>
+<p class="text-on-surface-variant text-lg leading-relaxed max-w-[280px]">
+                Tell us your name — this is what your contacts will see
+            </p>
+</header>
+<!-- Profile Picture Section -->
+<section class="flex flex-col items-center mb-10">
+<div class="relative group">
+<div class="w-24 h-24 rounded-full flex items-center justify-center bg-secondary/10 border border-secondary/20 transition-all group-hover:bg-secondary/20 cursor-pointer">
+<span class="material-symbols-outlined text-secondary text-4xl" data-icon="person_add">person_add</span>
+</div>
+<div class="absolute bottom-0 right-0 w-8 h-8 signature-gradient rounded-full flex items-center justify-center shadow-lg border-4 border-background">
+<span class="material-symbols-outlined text-on-primary-fixed text-sm" data-icon="edit" data-weight="fill" style="font-variation-settings: 'FILL' 1;">edit</span>
+</div>
+</div>
+</section>
+<!-- Form Section -->
+<section class="space-y-8 flex-grow">
+<!-- Name Input -->
+<div class="space-y-2">
+<div class="glass-card rounded-lg px-6 py-5 flex items-center transition-all focus-within:ring-2 focus-within:ring-secondary/40">
+<input class="bg-transparent border-none p-0 w-full text-on-surface placeholder:text-on-surface-variant/40 focus:ring-0 text-lg font-medium" placeholder="Your name" type="text"/>
+</div>
+</div>
+<!-- Stealth PIN Setup -->
+<div class="space-y-6 pt-4">
+<div class="space-y-1">
+<h3 class="font-plus-jakarta text-xl font-bold text-on-surface">Set a safety PIN</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">Used to exit stealth mode during emergencies</p>
+</div>
+<div class="flex justify-between items-center max-w-[240px]">
+<!-- PIN Dot Inputs -->
+<div class="w-12 h-14 glass-card rounded-lg flex items-center justify-center border-secondary/10">
+<div class="w-2.5 h-2.5 rounded-full bg-on-surface-variant/20"></div>
+</div>
+<div class="w-12 h-14 glass-card rounded-lg flex items-center justify-center border-secondary/10">
+<div class="w-2.5 h-2.5 rounded-full bg-on-surface-variant/20"></div>
+</div>
+<div class="w-12 h-14 glass-card rounded-lg flex items-center justify-center border-secondary/10">
+<div class="w-2.5 h-2.5 rounded-full bg-on-surface-variant/20"></div>
+</div>
+<div class="w-12 h-14 glass-card rounded-lg flex items-center justify-center border-secondary/10">
+<div class="w-2.5 h-2.5 rounded-full bg-on-surface-variant/20"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Action Section -->
+<footer class="mt-auto space-y-8 pt-6">
+<button class="w-full signature-gradient py-5 rounded-full text-on-primary-fixed font-plus-jakarta font-extrabold text-lg shadow-[0_10px_30px_rgba(255,141,138,0.2)] active:scale-95 transition-transform">
+                Let's go
+            </button>
+<!-- Progress Indicator -->
+<div class="flex justify-center items-center space-x-3">
+<div class="w-2 h-2 rounded-full bg-on-surface-variant/20"></div>
+<div class="w-2 h-2 rounded-full bg-on-surface-variant/20"></div>
+<div class="w-2 h-2 rounded-full bg-on-surface-variant/20"></div>
+<div class="w-3 h-3 rounded-full bg-secondary shadow-[0_0_12px_rgba(168,140,251,0.4)]"></div>
+</div>
+</footer>
+</main>
+<!-- Implicit background decorative elements -->
+<div class="fixed bottom-[-10%] left-[-10%] w-[60%] h-[40%] bg-secondary/5 blur-[100px] rounded-full -z-10"></div>
+</body></html>
+
+<!-- Deviation Alert -->
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SafeHer - Deviation Confirmation</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-dim": "#0e0e13",
+                        "primary": "#ff8d8a",
+                        "on-error": "#450900",
+                        "on-background": "#f9f5fd",
+                        "on-primary-container": "#4e0009",
+                        "tertiary": "#ff794b",
+                        "error-dim": "#d53d18",
+                        "tertiary-dim": "#ff7344",
+                        "on-primary": "#64000e",
+                        "error-container": "#b92902",
+                        "primary-fixed-dim": "#f56364",
+                        "on-tertiary-fixed-variant": "#6d1d00",
+                        "surface-container-low": "#131319",
+                        "surface-container-high": "#1f1f26",
+                        "outline": "#76747b",
+                        "inverse-primary": "#ae3035",
+                        "on-tertiary-fixed": "#330900",
+                        "outline-variant": "#48474d",
+                        "on-tertiary": "#461000",
+                        "secondary": "#a88cfb",
+                        "primary-fixed": "#ff7574",
+                        "secondary-dim": "#a88cfb",
+                        "on-error-container": "#ffd2c8",
+                        "on-primary-fixed-variant": "#60000d",
+                        "on-surface": "#f9f5fd",
+                        "surface-container-highest": "#25252d",
+                        "on-secondary-fixed-variant": "#593ca6",
+                        "primary-container": "#ff7574",
+                        "inverse-on-surface": "#55545b",
+                        "surface": "#0e0e13",
+                        "secondary-fixed-dim": "#ccbaff",
+                        "error": "#ff7351",
+                        "surface-container": "#19191f",
+                        "surface-tint": "#ff8d8a",
+                        "inverse-surface": "#fcf8ff",
+                        "tertiary-container": "#fa622c",
+                        "on-secondary": "#260069",
+                        "tertiary-fixed": "#ff9471",
+                        "primary-dim": "#ff706f",
+                        "on-primary-fixed": "#000000",
+                        "surface-variant": "#25252d",
+                        "secondary-container": "#4f319c",
+                        "on-secondary-container": "#d7c8ff",
+                        "tertiary-fixed-dim": "#ff7d52",
+                        "on-tertiary-container": "#2b0700",
+                        "on-secondary-fixed": "#3c1989",
+                        "background": "#0e0e13",
+                        "on-surface-variant": "#acaab1",
+                        "secondary-fixed": "#d8caff",
+                        "surface-container-lowest": "#000000",
+                        "surface-bright": "#2c2b33"
+                    },
+                    fontFamily: {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glow-warning {
+            box-shadow: 0 0 40px rgba(255, 121, 75, 0.15);
+        }
+        .countdown-ring {
+            transform: rotate(-90deg);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body antialiased">
+<!-- NAVIGATION SHELL SUPPRESSED: This is a Task-Focused overlay/transactional screen -->
+<main class="relative min-h-screen w-full flex items-center justify-center p-6 overflow-hidden">
+<!-- Background Organic Shape -->
+<div class="absolute -top-20 -right-20 w-96 h-96 bg-tertiary/10 rounded-full blur-[120px]"></div>
+<div class="absolute -bottom-20 -left-20 w-96 h-96 bg-primary/10 rounded-full blur-[120px]"></div>
+<!-- Full Screen Overlay Foundation -->
+<div class="fixed inset-0 bg-black/85 backdrop-blur-md z-0"></div>
+<!-- Content Container -->
+<div class="relative z-10 w-full max-w-md flex flex-col items-center text-center space-y-10">
+<!-- Warning Header Cluster -->
+<div class="flex flex-col items-center space-y-6">
+<!-- Warning Icon -->
+<div class="w-16 h-16 rounded-full bg-tertiary/20 flex items-center justify-center glow-warning border border-tertiary/30">
+<span class="material-symbols-outlined text-tertiary text-4xl" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<div class="space-y-3">
+<h1 class="font-headline text-3xl font-extrabold tracking-tight text-on-surface">
+                        You've left your route
+                    </h1>
+<p class="font-body text-on-surface-variant text-base">
+                        You're 150m away from your expected path
+                    </p>
+</div>
+</div>
+<!-- Countdown Ring -->
+<div class="relative w-40 h-40 flex items-center justify-center">
+<svg class="countdown-ring w-32 h-32">
+<!-- Background Circle -->
+<circle class="text-surface-container-highest" cx="64" cy="64" fill="transparent" r="58" stroke="currentColor" stroke-width="8"></circle>
+<!-- Progress Circle -->
+<circle cx="64" cy="64" fill="transparent" r="58" stroke="url(#gradient)" stroke-dasharray="364.4" stroke-dashoffset="91" stroke-linecap="round" stroke-width="8"></circle>
+<defs>
+<lineargradient id="gradient" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" style="stop-color:var(--tw-tertiary-container)"></stop>
+<stop offset="100%" style="stop-color:var(--tw-primary)"></stop>
+</lineargradient>
+</defs>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-headline text-4xl font-black text-on-surface">0:27</span>
+<span class="text-[10px] font-bold tracking-[0.2em] uppercase text-on-surface-variant opacity-60">Seconds</span>
+</div>
+</div>
+<!-- Action Cluster -->
+<div class="w-full flex flex-col space-y-4 px-4">
+<!-- Button 2 (Primary/Urgent) -->
+<button class="w-full py-5 px-8 rounded-full bg-gradient-to-br from-primary to-tertiary flex items-center justify-center space-x-3 shadow-2xl shadow-primary/20 active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined text-black font-bold" style="font-variation-settings: 'FILL' 1;">emergency_home</span>
+<span class="text-black font-headline font-bold text-lg">I need help</span>
+</button>
+<!-- Button 1 (Secondary/Safe State) -->
+<button class="w-full py-5 px-8 rounded-full border-2 border-primary/20 bg-surface-container/40 backdrop-blur-sm flex items-center justify-center space-x-3 hover:bg-surface-container/60 active:scale-95 transition-all duration-200">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 0;">edit_road</span>
+<span class="text-primary font-headline font-bold text-lg">I changed my route</span>
+</button>
+</div>
+<!-- Subtle Status Bar -->
+<div class="pt-8 opacity-40">
+<div class="flex items-center space-x-2 text-xs font-medium text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span>AI Monitoring Active • Live Location Sharing</span>
+</div>
+</div>
+</div>
+<!-- High-End Editorial Map Preview (Underlay/Contextual) -->
+<div class="absolute inset-0 z-[-1] opacity-20 scale-110 grayscale brightness-50">
+<img alt="Abstract dark city map with navigation path" class="w-full h-full object-cover" data-location="San Francisco" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9Zjnu-MeRVI4fkpJp3p0--xwZf6qXYabcDAd0I71OO4b9AuPHEFumCHNUuYG0RH8bpHfYdVXFTeP1FIfGxv9-_XQiENuZgJg7kBjMf16RYvtr3x6L8W7e2Mj_DLvfxtQ96USIIT4yvdQABpp-i-YGaopVwIAUllBQrpBWgOBmnCmrrtoYoNwv066Wr4Xe_m5OZcJii4kl9gaDPa5m1LEoGwlzqofg1nhGHdWqNWdXIP4YKfOvH1tWfz7l4SFvPNR2AkBunDxYmnIq"/>
+</div>
+</main>
+<!-- Modal Background Blur Fallback for Edge Cases -->
+<div class="fixed inset-0 pointer-events-none border-[1.5rem] border-black/10 z-50 rounded-xl"></div>
+</body></html>
+
+<!-- Journey Tracking -->
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-dim": "#0e0e13",
+              "primary": "#ff8d8a",
+              "on-error": "#450900",
+              "on-background": "#f9f5fd",
+              "on-primary-container": "#4e0009",
+              "tertiary": "#ff794b",
+              "error-dim": "#d53d18",
+              "tertiary-dim": "#ff7344",
+              "on-primary": "#64000e",
+              "error-container": "#b92902",
+              "primary-fixed-dim": "#f56364",
+              "on-tertiary-fixed-variant": "#6d1d00",
+              "surface-container-low": "#131319",
+              "surface-container-high": "#1f1f26",
+              "outline": "#76747b",
+              "inverse-primary": "#ae3035",
+              "on-tertiary-fixed": "#330900",
+              "outline-variant": "#48474d",
+              "on-tertiary": "#461000",
+              "secondary": "#a88cfb",
+              "primary-fixed": "#ff7574",
+              "secondary-dim": "#a88cfb",
+              "on-error-container": "#ffd2c8",
+              "on-primary-fixed-variant": "#60000d",
+              "on-surface": "#f9f5fd",
+              "surface-container-highest": "#25252d",
+              "on-secondary-fixed-variant": "#593ca6",
+              "primary-container": "#ff7574",
+              "inverse-on-surface": "#55545b",
+              "surface": "#0e0e13",
+              "secondary-fixed-dim": "#ccbaff",
+              "error": "#ff7351",
+              "surface-container": "#19191f",
+              "surface-tint": "#ff8d8a",
+              "inverse-surface": "#fcf8ff",
+              "tertiary-container": "#fa622c",
+              "on-secondary": "#260069",
+              "tertiary-fixed": "#ff9471",
+              "primary-dim": "#ff706f",
+              "on-primary-fixed": "#000000",
+              "surface-variant": "#25252d",
+              "secondary-container": "#4f319c",
+              "on-secondary-container": "#d7c8ff",
+              "tertiary-fixed-dim": "#ff7d52",
+              "on-tertiary-container": "#2b0700",
+              "on-secondary-fixed": "#3c1989",
+              "background": "#0e0e13",
+              "on-surface-variant": "#acaab1",
+              "secondary-fixed": "#d8caff",
+              "surface-container-lowest": "#000000",
+              "surface-bright": "#2c2b33"
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .map-gradient-overlay {
+            background: radial-gradient(circle at center, transparent 0%, rgba(14, 14, 19, 0.8) 100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body text-on-surface selection:bg-primary/30">
+<!-- Main Navigation Shell (TopAppBar Logic) -->
+<!-- Suppression Logic: Hidden because this is a focused Journey state, prioritizing the map canvas -->
+<!-- Map Canvas (Background) -->
+<div class="fixed inset-0 z-0">
+<img class="w-full h-full object-cover brightness-[0.4] grayscale-[0.2]" data-alt="Dark aesthetic night city map with neon routes" data-location="London" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBK1-buWzodn3ArX7cs88EyzPMSITLeYccI-ECwl38y_yqBvTZUr1JadYqKkIuNwOJ1jVTpy4acNgKXYOO-JCaCjK-t8TBo_tUqAWD8ZzDPTnQScbwJ-UdHyhfLDpWx5_ry-oR2hlVvRLogpKVt749B__wIhecBss6c8Vs3ROP6pgRVr3BwnGSjAAa357ZJtjZJ8Xl_0tqrSzw7CUa3qAV1Dx6JVOYPDuq9DD9JqS-eL6f7LD7y3FUw5g5QSswE7eZoaY7LtWdUmNM1"/>
+<div class="absolute inset-0 map-gradient-overlay pointer-events-none"></div>
+<!-- Synthetic Route Polyline Overlay (Simulated via SVG) -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none" fill="none" viewbox="0 0 400 800" xmlns="http://www.w3.org/2000/svg">
+<path class="drop-shadow-[0_0_12px_rgba(255,141,138,0.5)]" d="M200 650C200 650 180 500 250 450C320 400 300 300 220 250C140 200 160 100 160 100" stroke="url(#route-gradient)" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"></path>
+<defs>
+<lineargradient id="route-gradient" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#FF8D8A"></stop>
+<stop offset="100%" stop-color="#FF794B"></stop>
+</lineargradient>
+</defs>
+<!-- Destination Pulse -->
+<circle class="animate-pulse" cx="160" cy="100" fill="#FF8D8A" fill-opacity="0.3" r="12"></circle>
+<circle cx="160" cy="100" fill="#FF8D8A" r="4"></circle>
+</svg>
+</div>
+<!-- Top Overlay Interface -->
+<div class="fixed top-0 left-0 right-0 p-6 z-50 flex items-center justify-between">
+<!-- Back Button (Glass Circle) -->
+<button class="w-12 h-12 rounded-full flex items-center justify-center bg-white/5 backdrop-blur-xl shadow-2xl transition-all active:scale-95 border border-white/10">
+<span class="material-symbols-outlined text-on-surface">arrow_back</span>
+</button>
+<!-- ETA Pill -->
+<div class="px-5 py-2.5 rounded-full bg-white/5 backdrop-blur-xl border border-white/10 flex items-center gap-2 shadow-2xl">
+<span class="font-headline font-bold text-primary tracking-tight">18 min</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="font-headline font-semibold text-on-surface-variant">6.2 km</span>
+</div>
+<!-- Status Dot -->
+<div class="px-4 py-2 rounded-full bg-white/5 backdrop-blur-xl border border-white/10 flex items-center gap-3 shadow-2xl">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-tertiary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-tertiary"></span>
+</span>
+<span class="text-xs font-bold tracking-widest text-on-surface/90 uppercase">On Route</span>
+</div>
+</div>
+<!-- Content Area: Center Messaging (Floating Guardian UI) -->
+<div class="fixed top-24 left-1/2 -translate-x-1/2 z-10 w-full max-w-xs text-center">
+<div class="p-6 rounded-xl bg-gradient-to-br from-surface-container-high/40 to-surface-dim/20 backdrop-blur-md border border-white/5">
+<p class="text-on-surface-variant text-xs font-medium tracking-[0.2em] uppercase mb-1">Current Task</p>
+<h2 class="font-headline text-xl font-bold text-on-surface">Heading to Work</h2>
+</div>
+</div>
+<!-- Bottom Panel (GlassCard) -->
+<div class="fixed bottom-0 left-0 right-0 z-50 bg-surface-container-low/60 backdrop-blur-[40px] rounded-t-xl border-t border-white/10 shadow-[0_-20px_50px_rgba(0,0,0,0.5)]">
+<!-- Drag Handle -->
+<div class="flex justify-center pt-4 pb-2">
+<div class="w-10 h-1 rounded-full bg-outline-variant/40"></div>
+</div>
+<div class="px-8 pb-10 pt-4 max-w-2xl mx-auto">
+<!-- Collapsed State Info -->
+<div class="flex items-start justify-between mb-8">
+<div class="flex items-center gap-5">
+<div class="w-14 h-14 rounded-lg bg-surface-container-highest flex items-center justify-center text-primary shadow-inner">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">location_on</span>
+</div>
+<div>
+<p class="text-on-surface-variant text-sm font-medium">Destination</p>
+<h3 class="font-headline text-xl font-bold text-on-surface">Kings Cross St.</h3>
+<p class="text-on-surface-variant text-xs mt-0.5">Euston Rd, London N1 9AL</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-primary font-headline text-2xl font-black">17:42</p>
+<p class="text-on-surface-variant text-[10px] tracking-widest uppercase font-bold">Arrival</p>
+</div>
+</div>
+<!-- Bento Status Section -->
+<div class="grid grid-cols-2 gap-4 mb-8">
+<div class="p-4 rounded-lg bg-surface-container-highest/40 border border-white/5">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-secondary text-lg">shield_person</span>
+<span class="text-[10px] font-bold text-secondary tracking-widest uppercase">Safety</span>
+</div>
+<p class="text-on-surface font-semibold text-sm">3 Guardians active</p>
+</div>
+<div class="p-4 rounded-lg bg-surface-container-highest/40 border border-white/5">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-tertiary text-lg">electric_bolt</span>
+<span class="text-[10px] font-bold text-tertiary tracking-widest uppercase">Alerts</span>
+</div>
+<p class="text-on-surface font-semibold text-sm">Area is well lit</p>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-col sm:flex-row gap-4">
+<button class="flex-1 h-16 rounded-full bg-gradient-to-br from-primary to-tertiary text-on-primary-fixed font-headline font-extrabold text-lg shadow-[0_10px_30px_rgba(255,141,138,0.3)] transition-transform active:scale-[0.98] flex items-center justify-center gap-3">
+<span class="material-symbols-outlined">check_circle</span>
+                    I've Arrived
+                </button>
+<button class="h-16 px-8 rounded-full bg-surface-container-highest border border-outline-variant/30 text-on-surface font-headline font-bold text-base transition-all hover:bg-surface-container-high active:scale-95 flex items-center justify-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">alt_route</span>
+                    Change Route
+                </button>
+</div>
+</div>
+</div>
+<!-- Critical SOS (Floating Contextual Action) -->
+<button class="fixed right-6 bottom-80 z-50 w-16 h-16 rounded-full bg-error flex items-center justify-center text-on-error shadow-[0_0_40px_rgba(213,61,24,0.4)] group">
+<span class="absolute inset-0 rounded-full bg-error animate-ping opacity-20"></span>
+<span class="material-symbols-outlined text-3xl transition-transform group-active:scale-125" style="font-variation-settings: 'FILL' 1;">emergency</span>
+</button>
+<!-- Side Map Legend (Subtle) -->
+<div class="fixed left-6 bottom-80 z-10 flex flex-col gap-3">
+<button class="w-10 h-10 rounded-full bg-white/5 backdrop-blur-md border border-white/10 flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-xl">layers</span>
+</button>
+<button class="w-10 h-10 rounded-full bg-white/5 backdrop-blur-md border border-white/10 flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-xl">my_location</span>
+</button>
+</div>
+<!-- Global Navigation Shell (BottomNavBar) -->
+<!-- Suppression Logic: Suppressed to maintain "focused journey" mode. The map and arrival controls are the primary tasks. -->
+</body></html>
+
+<!-- Your Circle — Contacts -->
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SafeHer - Your Circle</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-dim": "#0e0e13",
+              "primary": "#ff8d8a",
+              "on-error": "#450900",
+              "on-background": "#f9f5fd",
+              "on-primary-container": "#4e0009",
+              "tertiary": "#ff794b",
+              "error-dim": "#d53d18",
+              "tertiary-dim": "#ff7344",
+              "on-primary": "#64000e",
+              "error-container": "#b92902",
+              "primary-fixed-dim": "#f56364",
+              "on-tertiary-fixed-variant": "#6d1d00",
+              "surface-container-low": "#131319",
+              "surface-container-high": "#1f1f26",
+              "outline": "#76747b",
+              "inverse-primary": "#ae3035",
+              "on-tertiary-fixed": "#330900",
+              "outline-variant": "#48474d",
+              "on-tertiary": "#461000",
+              "secondary": "#a88cfb",
+              "primary-fixed": "#ff7574",
+              "secondary-dim": "#a88cfb",
+              "on-error-container": "#ffd2c8",
+              "on-primary-fixed-variant": "#60000d",
+              "on-surface": "#f9f5fd",
+              "surface-container-highest": "#25252d",
+              "on-secondary-fixed-variant": "#593ca6",
+              "primary-container": "#ff7574",
+              "inverse-on-surface": "#55545b",
+              "surface": "#0e0e13",
+              "secondary-fixed-dim": "#ccbaff",
+              "error": "#ff7351",
+              "surface-container": "#19191f",
+              "surface-tint": "#ff8d8a",
+              "inverse-surface": "#fcf8ff",
+              "tertiary-container": "#fa622c",
+              "on-secondary": "#260069",
+              "tertiary-fixed": "#ff9471",
+              "primary-dim": "#ff706f",
+              "on-primary-fixed": "#000000",
+              "surface-variant": "#25252d",
+              "secondary-container": "#4f319c",
+              "on-secondary-container": "#d7c8ff",
+              "tertiary-fixed-dim": "#ff7d52",
+              "on-tertiary-container": "#2b0700",
+              "on-secondary-fixed": "#3c1989",
+              "background": "#0e0e13",
+              "on-surface-variant": "#acaab1",
+              "secondary-fixed": "#d8caff",
+              "surface-container-lowest": "#000000",
+              "surface-bright": "#2c2b33"
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #0e0e13; }
+        .font-plus-jakarta { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glass-card { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+        .tonal-transition { background: linear-gradient(to bottom, transparent, rgba(14, 14, 19, 0.8)); }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-surface min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-transparent backdrop-blur-xl bg-white/5 dark:bg-[#0E0E13]/60 shadow-2xl shadow-[#FF8D8A]/5">
+<div class="flex justify-between items-center px-8 py-4 w-full">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center overflow-hidden">
+<img alt="Profile" class="w-full h-full object-cover" data-alt="User profile portrait showing a woman smiling" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOhSWXnhMhQRvu0Qgfcrmk2OMNRUDef0UG5hznd9l6tNkaMtHwOriU4VbocmvtjsRFwqGwylKffeWUvvslALET7YVKgcw8ZRAsDdDG3oeLyjJQnLFvSl3h_kt7X9vPYrAkoWAv19r4wKRx1VU0fwFQFcueANyweF3hUNAVk5tZWPLgM22Fu1GRbFvhh4o-pzweaoycZQFRsAGsEsRn9DveyL6IBCtY8thdHLToOAscq8wl33nX2p5ffStBhsYrdd4RpBOv6PhIk9P8"/>
+</div>
+<h1 class="font-plus-jakarta text-2xl font-bold tracking-tight text-[#F9F5FD]">Your Circle</h1>
+</div>
+<div class="flex items-center gap-3">
+<button class="w-10 h-10 rounded-full bg-primary-fixed-dim/20 flex items-center justify-center text-primary-fixed hover:opacity-80 transition-opacity active:scale-95 duration-200">
+<span class="material-symbols-outlined">add</span>
+</button>
+<button class="text-[#ACAAB1] hover:opacity-80 transition-opacity active:scale-95 duration-200">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+</div>
+</header>
+<main class="pt-24 px-6 space-y-10">
+<!-- Priority Section -->
+<section class="space-y-6">
+<div class="flex items-center gap-2 px-2">
+<span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label text-[10px] font-extrabold tracking-[0.2em] text-primary uppercase">Priority</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Priority Card 1 -->
+<div class="glass-card rounded-lg p-6 flex items-center justify-between border-l-4 border-primary">
+<div class="flex items-center gap-4">
+<div class="w-14 h-14 rounded-full bg-gradient-to-br from-primary to-tertiary flex items-center justify-center text-on-primary-fixed font-bold text-xl font-plus-jakarta">
+                            EM
+                        </div>
+<div>
+<h3 class="font-plus-jakarta font-semibold text-on-surface">Elena Miller</h3>
+<p class="text-on-surface-variant text-sm font-body">Mother</p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-2">
+<span class="px-3 py-1 bg-primary/10 text-primary text-[10px] font-bold rounded-full border border-primary/20">ACTIVE</span>
+<div class="flex gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-lg">sms</span>
+<span class="material-symbols-outlined text-lg">call</span>
+</div>
+</div>
+</div>
+<!-- Priority Card 2 -->
+<div class="glass-card rounded-lg p-6 flex items-center justify-between border-l-4 border-primary">
+<div class="flex items-center gap-4">
+<div class="w-14 h-14 rounded-full bg-gradient-to-br from-secondary to-secondary-container flex items-center justify-center text-on-surface font-bold text-xl font-plus-jakarta">
+                            JD
+                        </div>
+<div>
+<h3 class="font-plus-jakarta font-semibold text-on-surface">James Doe</h3>
+<p class="text-on-surface-variant text-sm font-body">Partner</p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-2">
+<span class="px-3 py-1 bg-primary/10 text-primary text-[10px] font-bold rounded-full border border-primary/20">ACTIVE</span>
+<div class="flex gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-lg">chat</span>
+<span class="material-symbols-outlined text-lg">call</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- All Contacts Section -->
+<section class="space-y-6">
+<div class="px-2">
+<span class="font-label text-[10px] font-extrabold tracking-[0.2em] text-on-surface-variant uppercase">All Contacts</span>
+</div>
+<div class="space-y-3">
+<!-- Contact Item 1 -->
+<div class="glass-card rounded-xl p-4 flex items-center justify-between group hover:bg-white/5 transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center text-secondary font-semibold font-plus-jakarta border border-outline-variant/15">
+                            SK
+                        </div>
+<div>
+<h4 class="font-plus-jakarta font-medium text-on-surface">Sarah K.</h4>
+<p class="text-on-surface-variant text-xs font-body">Best Friend</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">send</span>
+<span class="material-symbols-outlined text-on-surface-variant">more_vert</span>
+</div>
+</div>
+<!-- Contact Item 2 -->
+<div class="glass-card rounded-xl p-4 flex items-center justify-between group hover:bg-white/5 transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center text-tertiary font-semibold font-plus-jakarta border border-outline-variant/15">
+                            MR
+                        </div>
+<div>
+<h4 class="font-plus-jakarta font-medium text-on-surface">Marcus Reed</h4>
+<p class="text-on-surface-variant text-xs font-body">Brother</p>
+</div>
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant">
+<span class="px-3 py-1 bg-surface-container-highest text-[10px] font-bold rounded-full border border-outline-variant/15">PENDING</span>
+<span class="material-symbols-outlined">more_vert</span>
+</div>
+</div>
+<!-- Contact Item 3 -->
+<div class="glass-card rounded-xl p-4 flex items-center justify-between group hover:bg-white/5 transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center text-primary font-semibold font-plus-jakarta border border-outline-variant/15">
+                            LW
+                        </div>
+<div>
+<h4 class="font-plus-jakarta font-medium text-on-surface">Lisa Wong</h4>
+<p class="text-on-surface-variant text-xs font-body">Colleague</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">send</span>
+<span class="material-symbols-outlined text-on-surface-variant">more_vert</span>
+</div>
+</div>
+<!-- Contact Item 4 -->
+<div class="glass-card rounded-xl p-4 flex items-center justify-between group hover:bg-white/5 transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center text-secondary-dim font-semibold font-plus-jakarta border border-outline-variant/15">
+                            TA
+                        </div>
+<div>
+<h4 class="font-plus-jakarta font-medium text-on-surface">Tom Anderson</h4>
+<p class="text-on-surface-variant text-xs font-body">Neighbor</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">send</span>
+<span class="material-symbols-outlined text-on-surface-variant">more_vert</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Visual Anchor: Asymmetric Background Element -->
+<div class="fixed -right-24 bottom-32 w-64 h-64 bg-primary/5 blur-[120px] -z-10 rounded-full"></div>
+<div class="fixed -left-24 top-48 w-80 h-80 bg-secondary/5 blur-[140px] -z-10 rounded-full"></div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-6 pb-8 pt-4 bg-transparent backdrop-blur-2xl bg-white/5 dark:bg-[#131319]/80 rounded-t-[3rem] z-50 shadow-[0_-10px_40px_rgba(255,141,138,0.06)]">
+<!-- Home -->
+<a class="flex flex-col items-center justify-center text-[#ACAAB1] p-3 hover:text-[#F9F5FD] transition-colors active:scale-90 duration-300 ease-out" href="#">
+<span class="material-symbols-outlined">home_health</span>
+<span class="font-inter text-[11px] font-semibold tracking-wide">Home</span>
+</a>
+<!-- Contacts (ACTIVE) -->
+<a class="flex flex-col items-center justify-center bg-gradient-to-br from-[#FF8D8A] to-[#FF794B] text-black rounded-full p-3 shadow-lg shadow-[#FF8D8A]/20 active:scale-90 duration-300 ease-out" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="font-inter text-[11px] font-semibold tracking-wide">Contacts</span>
+</a>
+<!-- Journey -->
+<a class="flex flex-col items-center justify-center text-[#ACAAB1] p-3 hover:text-[#F9F5FD] transition-colors active:scale-90 duration-300 ease-out" href="#">
+<span class="material-symbols-outlined">route</span>
+<span class="font-inter text-[11px] font-semibold tracking-wide">Journey</span>
+</a>
+<!-- History -->
+<a class="flex flex-col items-center justify-center text-[#ACAAB1] p-3 hover:text-[#F9F5FD] transition-colors active:scale-90 duration-300 ease-out" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-inter text-[11px] font-semibold tracking-wide">History</span>
+</a>
+</nav>
+</body></html>
+
+<!-- Home — SafeHer -->
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Guardian’s Glow - Home</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-container-lowest": "#000000",
+                        "on-secondary-container": "#d7c8ff",
+                        "inverse-on-surface": "#55545b",
+                        "error-dim": "#d53d18",
+                        "tertiary": "#ff794b",
+                        "on-tertiary-container": "#2b0700",
+                        "secondary": "#a88cfb",
+                        "outline": "#76747b",
+                        "on-primary": "#64000e",
+                        "primary-dim": "#ff706f",
+                        "surface-container-low": "#131319",
+                        "tertiary-container": "#fa622c",
+                        "on-secondary-fixed-variant": "#593ca6",
+                        "surface-container-highest": "#25252d",
+                        "primary": "#ff8d8a",
+                        "tertiary-fixed-dim": "#ff7d52",
+                        "on-primary-fixed-variant": "#60000d",
+                        "on-surface-variant": "#acaab1",
+                        "tertiary-dim": "#ff7344",
+                        "background": "#0e0e13",
+                        "surface-container": "#19191f",
+                        "surface-tint": "#ff8d8a",
+                        "secondary-dim": "#a88cfb",
+                        "primary-fixed": "#ff7574",
+                        "on-secondary-fixed": "#3c1989",
+                        "error": "#ff7351",
+                        "surface-dim": "#0e0e13",
+                        "primary-fixed-dim": "#f56364",
+                        "on-tertiary": "#461000",
+                        "on-surface": "#f9f5fd",
+                        "on-error-container": "#ffd2c8",
+                        "surface-container-high": "#1f1f26",
+                        "on-secondary": "#260069",
+                        "secondary-fixed": "#d8caff",
+                        "secondary-container": "#4f319c",
+                        "tertiary-fixed": "#ff9471",
+                        "inverse-surface": "#fcf8ff",
+                        "on-tertiary-fixed": "#330900",
+                        "on-background": "#f9f5fd",
+                        "on-primary-fixed": "#000000",
+                        "primary-container": "#ff7574",
+                        "surface-bright": "#2c2b33",
+                        "secondary-fixed-dim": "#ccbaff",
+                        "on-primary-container": "#4e0009",
+                        "error-container": "#b92902",
+                        "inverse-primary": "#ae3035",
+                        "surface": "#0e0e13",
+                        "on-error": "#450900",
+                        "on-tertiary-fixed-variant": "#6d1d00",
+                        "surface-variant": "#25252d",
+                        "outline-variant": "#48474d"
+                    },
+                    fontFamily: {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #0e0e13;
+            font-family: 'Inter', sans-serif;
+            color: #f9f5fd;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .sos-glow {
+            box-shadow: 0 0 50px rgba(255, 141, 138, 0.4);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen pb-32">
+<!-- Top App Bar (From Shared Components JSON) -->
+<header class="bg-transparent backdrop-blur-xl docked full-width top-0 z-50 flex justify-between items-center w-full px-8 py-6">
+<div class="flex flex-col">
+<span class="text-on-surface-variant font-body text-xs mb-1">Welcome back,</span>
+<h1 class="font-headline text-2xl font-bold tracking-tight text-on-surface">Welcome, Maya</h1>
+</div>
+<button class="material-symbols-outlined text-primary text-2xl hover:opacity-80 transition-opacity active:scale-95 duration-200" data-icon="settings">
+            settings
+        </button>
+</header>
+<main class="px-5 space-y-8 mt-4">
+<!-- Safety Status Card -->
+<section class="glass-card rounded-lg p-6 flex items-center gap-5">
+<div class="w-12 h-12 bg-[#34D399]/20 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-[#34D399] text-3xl" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div>
+<h3 class="font-headline font-bold text-lg text-on-surface leading-tight">You're safe</h3>
+<p class="text-on-surface-variant text-sm font-body">All systems normal</p>
+</div>
+</section>
+<!-- SOS Hero Section -->
+<section class="flex flex-col items-center justify-center py-8 relative">
+<!-- Background Pulse (As per Design System) -->
+<div class="absolute w-64 h-64 bg-gradient-to-br from-primary to-tertiary rounded-full blur-[60px] opacity-10 animate-pulse"></div>
+<button class="relative w-[140px] h-[140px] rounded-full bg-gradient-to-br from-[#FF8D8A] to-[#FF794B] flex items-center justify-center sos-glow active:scale-90 transition-transform duration-300">
+<span class="font-headline text-[36px] font-extrabold text-on-surface tracking-wider">SOS</span>
+</button>
+<p class="mt-6 text-on-surface-variant font-body text-sm font-medium">Hold for 1.5 seconds</p>
+</section>
+<!-- Quick Actions Bento -->
+<section class="grid grid-cols-3 gap-3">
+<button class="glass-card aspect-square rounded-lg flex flex-col items-center justify-center p-4 hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-secondary text-2xl mb-2" data-icon="navigation">navigation</span>
+<span class="text-[10px] font-bold text-on-surface text-center uppercase tracking-wider">Start Journey</span>
+</button>
+<button class="glass-card aspect-square rounded-lg flex flex-col items-center justify-center p-4 hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-secondary text-2xl mb-2" data-icon="call">call</span>
+<span class="text-[10px] font-bold text-on-surface text-center uppercase tracking-wider">Fake Call</span>
+</button>
+<button class="glass-card aspect-square rounded-lg flex flex-col items-center justify-center p-4 hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-secondary text-2xl mb-2" data-icon="chat">chat</span>
+<span class="text-[10px] font-bold text-on-surface text-center uppercase tracking-wider">Safety Chat</span>
+</button>
+</section>
+<!-- Your Circle -->
+<section class="space-y-4">
+<h3 class="font-headline font-bold text-lg px-2">Your Circle</h3>
+<div class="flex gap-4 overflow-x-auto hide-scrollbar pb-2 px-2">
+<!-- Add Button -->
+<button class="flex-shrink-0 w-14 h-14 rounded-full border-2 border-dashed border-outline-variant flex items-center justify-center hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined text-outline">add</span>
+</button>
+<!-- Avatar 1 -->
+<div class="relative flex-shrink-0">
+<img alt="Circle member" class="w-14 h-14 rounded-full object-cover" data-alt="Portrait of a smiling young woman" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMe78qrOMyrVVKPLQ6EE8UD5a9Nit7PzDIHqdunJ5Wr9k95Ya0YXvwTtNjf95XB_J7gPg39TWK2p2eQHVplucgQmM_WuOHc07gssNdj5biuLl4ewBYqRN6-fCfSm_l6Kio8JhZUHTbGZf5Vip376PChdwGqjCrk-ZA8brstGB-Y-RmzgS81bdgAbfzTKfqZRx0R_YtOKCBBntx7YYv71DwDnELaJMuffk8rzuEBZ9Pvdkg6wVvATQwikZ6-1UW3m60SIcSDSVQTAbh"/>
+<div class="absolute bottom-0 right-0 w-4 h-4 bg-[#34D399] border-2 border-background rounded-full"></div>
+</div>
+<!-- Avatar 2 -->
+<div class="relative flex-shrink-0">
+<img alt="Circle member" class="w-14 h-14 rounded-full object-cover opacity-80" data-alt="Portrait of a young man with glasses" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVVEnOz9dV1Zm2UaiPi8_6jij2gb_-sA0u8tUUiE-yV0u90mfOtDZfECT_eT_PPJwmCOPXfopuO1zHaleVOIhasVOBMBRTKyJOvlougNszViG_IUgeQFrlNTOuubYnXkyRqqhJFQAGuun31GVNlo9apaL8OZyJTG8oKdy3iczUT-d02hd7-MAcMGtYoiLicD5R11Ax8rUyO1CyVFq8FyHIjBADkI8KInDOJBS8WOSWwc9RxDgK7nYoEnRfwqK_GwzTcTeC5huN_AtE"/>
+<div class="absolute bottom-0 right-0 w-4 h-4 bg-tertiary border-2 border-background rounded-full"></div>
+</div>
+<!-- Avatar 3 -->
+<div class="relative flex-shrink-0">
+<img alt="Circle member" class="w-14 h-14 rounded-full object-cover" data-alt="Portrait of a woman with curly hair" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZp4hpwJg9wB9SH3X1tiWGsdHTCunFBZZxI24kTyAM20_Z-ew7PUrP4J4RW_whN8GYCScbRTlbbx0RGDZtynWNjKwVvm9T5ehu4TFCAi3fy4Bi6vMo_V4bJIH_iwyPyAXjDM4vAETSHrotyavYCk1ezqyUvSJ-upqqRYfY3EEe9Xkpwh3bPoHu2J38cka3Y0JRgdSg_Cg5g7WOk_hugKzNrEeKshe4_JbiUvKFTkyE3SBSltodTVxITUaAoR1tKzxLInM97Qp2aZ0j"/>
+<div class="absolute bottom-0 right-0 w-4 h-4 bg-outline border-2 border-background rounded-full"></div>
+</div>
+<!-- Avatar 4 -->
+<div class="relative flex-shrink-0">
+<img alt="Circle member" class="w-14 h-14 rounded-full object-cover" data-alt="Portrait of a fashionable man" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDg3H0wRVQDjI0cp64yqDe_9-kCEhEqwwuv5Mty14tEASqeE95nozU5HLIshRH29ywooybFsgZQHUSm5ufZvd0lg3s67IMn_ro0IYHuNORBcITT8lJLbV1Mzpo1-YSe98qSJDGRJRGddaC2Gd1IEze3_M9pwNvyRgstycohNKF1d6EIrCJL39ndMuPBTIP9vzIak4FjB8YDfbp6LdJS0iK9don95W5mt1vvQIDTtpwDrlM3o9Me399usLusMZWVC5NxGb7FxH1mFlYk"/>
+<div class="absolute bottom-0 right-0 w-4 h-4 bg-[#34D399] border-2 border-background rounded-full"></div>
+</div>
+<!-- Avatar 5 -->
+<div class="relative flex-shrink-0">
+<img alt="Circle member" class="w-14 h-14 rounded-full object-cover" data-alt="Close up of a laughing woman" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBy5dj2dpUA-yT1Ro3Ij8k-jSbgi3oyd-vlCEVM7yDTVqCsDuIRMamcBdlQPLb9uNn-A9ZqK5NcX193jny4BLhlllX5geJxoddbylxvi5W3gRvlUIaemRgGvx-RIE87cFkcpfCuN9RgcrC26lyLn5I9TwWVv_3f0bI29OhXuEIBV-BFXyYs5W8VkL63fauqq7ReMpOgwMBYV2dTE14xjeoTfypxMAdm3G_YkQA_tP4PwF8M3lwC1drqEbeZfFSKS1nxu1xS0cKsOjHR"/>
+<div class="absolute bottom-0 right-0 w-4 h-4 bg-[#34D399] border-2 border-background rounded-full"></div>
+</div>
+</div>
+</section>
+<!-- Recent Activity -->
+<section class="space-y-4">
+<h3 class="font-headline font-bold text-lg px-2">Recent Activity</h3>
+<div class="glass-card rounded-lg p-5 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 bg-surface-container-highest rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary" data-icon="route">route</span>
+</div>
+<div>
+<p class="font-body text-on-surface font-medium">Journey to Borivali</p>
+<p class="text-xs text-on-surface-variant">2 hours ago</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-[#34D399] text-xl" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar (From Shared Components JSON) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-6 pb-6 pt-2 bg-[#0E0E13]/80 backdrop-blur-2xl h-[88px] rounded-t-[3rem] shadow-[0_-8px_40px_rgba(255,141,138,0.06)] border-t border-white/5">
+<!-- Home (Active) -->
+<div class="flex flex-col items-center justify-center text-[#F9F5FD] bg-gradient-to-br from-[#FF8D8A] to-[#FF794B] rounded-full px-6 py-2 shadow-[0_0_20px_rgba(255,141,138,0.3)] translate-y-[-2px] transition-transform duration-300">
+<span class="material-symbols-outlined text-xl mb-0.5" style="font-variation-settings: 'FILL' 1;">shield</span>
+<span class="font-plus-jakarta text-[10px] font-semibold tracking-wide uppercase">Home</span>
+</div>
+<!-- Contacts -->
+<div class="flex flex-col items-center justify-center text-[#ACAAB1] opacity-50 hover:text-[#F9F5FD] transition-all">
+<span class="material-symbols-outlined text-2xl mb-0.5">group</span>
+<span class="font-plus-jakarta text-[10px] font-semibold tracking-wide uppercase">Contacts</span>
+</div>
+<!-- Journey -->
+<div class="flex flex-col items-center justify-center text-[#ACAAB1] opacity-50 hover:text-[#F9F5FD] transition-all">
+<span class="material-symbols-outlined text-2xl mb-0.5">navigation</span>
+<span class="font-plus-jakarta text-[10px] font-semibold tracking-wide uppercase">Journey</span>
+</div>
+<!-- History -->
+<div class="flex flex-col items-center justify-center text-[#ACAAB1] opacity-50 hover:text-[#F9F5FD] transition-all">
+<span class="material-symbols-outlined text-2xl mb-0.5">history</span>
+<span class="font-plus-jakarta text-[10px] font-semibold tracking-wide uppercase">History</span>
+</div>
+</nav>
+</body></html>

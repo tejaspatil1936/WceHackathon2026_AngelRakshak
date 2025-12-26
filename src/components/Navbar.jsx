@@ -1,23 +1,27 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
+import { FiArrowLeft } from "react-icons/fi";
 
-const NavBar = () => {
+const NavBar = ({ title }) => {
   const navigate = useNavigate();
 
   const handleBackClick = () => {
-    navigate(-1); // Navigate to the previous page
+    navigate(-1);
   };
 
   return (
-    <nav className="fixed top-0 left-0 z-50 w-full bg-white border-b border-[#E2E8F0] p-4 shadow-sm">
-      <div className="flex items-center">
-        {/* Back Button */}
+    <nav className="fixed top-0 left-0 z-50 w-full bg-white border-b border-[#E2E8F0] shadow-sm">
+      <div className="flex items-center px-4 py-3">
         <button
           onClick={handleBackClick}
-          className="text-[#1E293B] text-base font-medium hover:bg-[#F1F5F9] p-2 rounded-lg flex items-center gap-1 focus:outline-none transition-colors"
+          className="text-[#1E293B] p-2 -ml-2 rounded-lg hover:bg-[#F1F5F9] transition-colors"
+          aria-label="Go back"
         >
-          ← Back
+          <FiArrowLeft size={20} />
         </button>
+        {title && (
+          <h1 className="ml-2 text-base font-semibold text-[#1E293B]">{title}</h1>
+        )}
       </div>
     </nav>
   );

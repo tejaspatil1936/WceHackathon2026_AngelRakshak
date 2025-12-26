@@ -1,94 +1,81 @@
 import { useState } from 'react';
-import Navbar from './Navbar';
+import { useNavigate } from 'react-router-dom';
 
 const helplines = [
-  { name: 'NATIONAL EMERGENCY NUMBER', number: '112' },
-  { name: 'POLICE', number: '100' },
-  { name: 'FIRE', number: '101' },
-  { name: 'AMBULANCE', number: '102' },
-  { name: 'Disaster Management Services', number: '108' },
-  { name: 'Women Helpline', number: '1091' },
-  { name: 'Women Helpline - Domestic Abuse', number: '181' },
-  { name: 'Air Ambulance', number: '9540161344' },
-  { name: 'Aids Helpline', number: '1097' },
-  { name: 'Anti Poison New Delhi', number: '1066 or 011-1066' },
-  { name: 'Disaster Management N.D.M.A', number: '011-26701728-1078' },
-  { name: 'EARTHQUAKE / FLOOD / DISASTER N.D.R.F', number: '011-24363260' },
-  { name: 'Deputy Commissioner Of Police - Missing Child And Women', number: '1094' },
-  { name: 'Railway Enquiry', number: '139' },
-  { name: 'Senior Citizen Helpline', number: '1091/1291' },
-  { name: 'Medical Helpline in Multiple States', number: '108' },
-  { name: 'Railway Accident Emergency Service', number: '1072' },
-  { name: 'Road Accident Emergency Service', number: '1073' },
-  { name: 'Road Accident Emergency Service On National Highway For Private Operators', number: '1033' },
-  { name: 'ORBO Centre, AIIMS (For Donation Of Organ) Delhi', number: '1060' },
-  { name: 'Call Centre', number: '1551' },
-  { name: 'Relief Commissioner For Natural Calamities', number: '1070' },
-  { name: 'Children In Difficult Situation', number: '1098' },
-  { name: 'Central Vigilance Commission', number: '1964' },
-  { name: 'Tourist Helpline', number: '1363 or 1800111363' },
-  { name: 'LPG Leak Helpline', number: '1906' },
+  { name: 'NATIONAL EMERGENCY NUMBER', number: '112', icon: 'emergency', color: 'text-error' },
+  { name: 'POLICE', number: '100', icon: 'local_police', color: 'text-primary' },
+  { name: 'FIRE', number: '101', icon: 'local_fire_department', color: 'text-tertiary' },
+  { name: 'AMBULANCE', number: '102', icon: 'emergency', color: 'text-error' },
+  { name: 'Women Helpline', number: '1091', icon: 'support_agent', color: 'text-secondary' },
+  { name: 'Women Helpline - Domestic Abuse', number: '181', icon: 'shield', color: 'text-secondary' },
+  { name: 'Disaster Management Services', number: '108', icon: 'flood', color: 'text-primary' },
+  { name: 'Air Ambulance', number: '9540161344', icon: 'flight', color: 'text-tertiary' },
+  { name: 'Aids Helpline', number: '1097', icon: 'health_and_safety', color: 'text-secondary' },
+  { name: 'Children In Difficult Situation', number: '1098', icon: 'child_care', color: 'text-primary' },
+  { name: 'Deputy Commissioner - Missing Child And Women', number: '1094', icon: 'person_search', color: 'text-secondary' },
+  { name: 'Railway Enquiry', number: '139', icon: 'train', color: 'text-on-surface-variant' },
+  { name: 'Senior Citizen Helpline', number: '1091/1291', icon: 'elderly', color: 'text-primary' },
+  { name: 'Road Accident Emergency', number: '1073', icon: 'car_crash', color: 'text-error' },
+  { name: 'Tourist Helpline', number: '1363', icon: 'tour', color: 'text-secondary' },
+  { name: 'LPG Leak Helpline', number: '1906', icon: 'gas_meter', color: 'text-tertiary' },
 ];
 
 const Helpline = () => {
+  const navigate = useNavigate();
   const [searchTerm, setSearchTerm] = useState('');
-  const [filteredHelplines, setFilteredHelplines] = useState(helplines);
 
-  const handleSearch = (e) => {
-    const term = e.target.value.toLowerCase();
-    setSearchTerm(term);
-    setFilteredHelplines(
-      helplines.filter((helpline) =>
-        helpline.name.toLowerCase().includes(term) ||
-        helpline.number.includes(term)
-      )
-    );
-  };
-
-  const handleCall = (number) => {
-    window.open(`tel:${number}`);
-  };
+  const filtered = helplines.filter((h) =>
+    h.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    h.number.includes(searchTerm)
+  );
 
   return (
-    <div>
-      <Navbar />
-      <div className="mt-20 p-5 bg-[#F8FAFC] min-h-screen">
-        {/* Title */}
-        <h2 className="text-2xl font-bold text-[#1E293B] mb-4">Emergency Helpline Numbers</h2>
-
-        {/* Search Bar */}
-        <div className="mb-4">
+    <div className="bg-background text-on-surface font-body min-h-screen pb-8">
+      {/* Header */}
+      <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-xl border-b border-white/5 px-6 py-5">
+        <div className="flex items-center gap-4 mb-4">
+          <button onClick={() => navigate(-1)} className="w-10 h-10 rounded-full bg-surface-container-highest/50 flex items-center justify-center active:scale-95 transition-transform">
+            <span className="material-symbols-outlined text-on-surface">arrow_back</span>
+          </button>
+          <h1 className="font-headline text-2xl font-bold tracking-tight">Emergency Helplines</h1>
+        </div>
+        <div className="glass-card rounded-lg px-4 py-3 flex items-center gap-3">
+          <span className="material-symbols-outlined text-outline text-xl">search</span>
           <input
             type="text"
-            placeholder="Search for a helpline..."
+            placeholder="Search helplines..."
             value={searchTerm}
-            onChange={handleSearch}
-            className="w-full bg-white border border-[#E2E8F0] rounded-xl px-4 py-3 text-sm text-[#1E293B] placeholder-[#94A3B8] focus:border-[#6C3CE1] focus:ring-2 focus:ring-[#6C3CE1]/20 outline-none"
+            onChange={(e) => setSearchTerm(e.target.value)}
+            className="bg-transparent border-none p-0 w-full text-on-surface placeholder:text-outline focus:ring-0 text-sm font-medium"
           />
         </div>
+      </header>
 
-        {/* Helpline List */}
-        <div className="space-y-2">
-          {filteredHelplines.length === 0 ? (
-            <p className="text-[#64748B] text-sm text-center mt-12">No helplines found</p>
-          ) : (
-            filteredHelplines.map((helpline, index) => (
-              <div key={index} className="bg-white rounded-xl border border-[#E2E8F0] p-4 flex justify-between items-center">
-                <div className="flex-1 mr-3">
-                  <h3 className="text-sm font-medium text-[#1E293B]">{helpline.name}</h3>
-                  <p className="text-xs text-[#64748B] mt-0.5">{helpline.number}</p>
+      <main className="px-6 pt-4 space-y-3">
+        {filtered.length === 0 ? (
+          <p className="text-on-surface-variant text-sm text-center mt-12">No helplines found</p>
+        ) : (
+          filtered.map((helpline, index) => (
+            <div key={index} className="glass-card rounded-lg p-4 flex justify-between items-center group hover:bg-white/5 transition-colors">
+              <div className="flex items-center gap-4 flex-1 mr-3">
+                <div className="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center">
+                  <span className={`material-symbols-outlined ${helpline.color}`}>{helpline.icon}</span>
                 </div>
-                <button
-                  onClick={() => handleCall(helpline.number)}
-                  className="bg-[#10B981] hover:bg-[#059669] text-white p-2.5 rounded-lg transition-colors flex-shrink-0"
-                >
-                  📞
-                </button>
+                <div>
+                  <h3 className="text-sm font-medium text-on-surface">{helpline.name}</h3>
+                  <p className="text-xs text-on-surface-variant mt-0.5">{helpline.number}</p>
+                </div>
               </div>
-            ))
-          )}
-        </div>
-      </div>
+              <button
+                onClick={() => window.open(`tel:${helpline.number}`)}
+                className="w-10 h-10 rounded-full bg-[#34D399]/20 flex items-center justify-center flex-shrink-0 active:scale-95 transition-transform hover:bg-[#34D399]/30"
+              >
+                <span className="material-symbols-outlined text-[#34D399]">call</span>
+              </button>
+            </div>
+          ))
+        )}
+      </main>
     </div>
   );
 };

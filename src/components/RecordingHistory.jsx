@@ -1,29 +1,26 @@
 import { useState, useEffect } from "react";
-import { Trash, Download } from "lucide-react";
-import "tailwindcss/tailwind.css";
-import NavBar from "./Navbar";
+import { useNavigate } from "react-router-dom";
+import BottomNavBar from "./BottomNavBar";
 
 export default function RecordingHistory() {
+  const navigate = useNavigate();
   const [recordings, setRecordings] = useState([]);
 
-  // Fetch recordings from localStorage on component mount
   useEffect(() => {
     try {
-      const savedRecordings = JSON.parse(localStorage.getItem("recordingHistory")) || [];
-      setRecordings(savedRecordings);
+      const saved = JSON.parse(localStorage.getItem("recordingHistory")) || [];
+      setRecordings(saved);
     } catch (error) {
-      console.error("Error fetching recordings from localStorage:", error);
+      console.error("Error fetching recordings:", error);
     }
   }, []);
 
-  // Handle deleting a recording
   const handleDelete = (index) => {
-    const updatedRecordings = recordings.filter((_, i) => i !== index);
-    setRecordings(updatedRecordings);
-    localStorage.setItem("recordingHistory", JSON.stringify(updatedRecordings));
+    const updated = recordings.filter((_, i) => i !== index);
+    setRecordings(updated);
+    localStorage.setItem("recordingHistory", JSON.stringify(updated));
   };
 
-  // Handle downloading a recording
   const handleDownload = (blobUrl, name) => {
     const a = document.createElement("a");
     a.href = blobUrl;
@@ -32,53 +29,57 @@ export default function RecordingHistory() {
   };
 
   return (
-    <div>
-      <NavBar />
-      <div className="min-h-screen bg-[#F8FAFC] pt-20 p-5">
-        <div className="max-w-lg mx-auto">
-          <h1 className="text-2xl font-bold text-[#1E293B] mb-6">Recording History</h1>
+    <div className="min-h-screen bg-background text-on-surface font-body pb-32">
+      {/* Header */}
+      <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-xl border-b border-white/5 px-6 py-5 flex items-center gap-4">
+        <button onClick={() => navigate(-1)} className="w-10 h-10 rounded-full bg-surface-container-highest/50 flex items-center justify-center active:scale-95 transition-transform">
+          <span className="material-symbols-outlined text-on-surface">arrow_back</span>
+        </button>
+        <h1 className="font-headline text-2xl font-bold tracking-tight">Recording History</h1>
+      </header>
 
-          {recordings.length > 0 ? (
-            <div className="space-y-4">
-              {recordings.map((recording, index) => (
-                <div
-                  key={recording.id || index}
-                  className="bg-white rounded-xl border border-[#E2E8F0] p-4 shadow-sm"
+      <main className="px-6 pt-6 max-w-lg mx-auto">
+        {recordings.length > 0 ? (
+          <div className="space-y-4">
+            {recordings.map((recording, index) => (
+              <div key={recording.id || index} className="glass-card rounded-lg overflow-hidden">
+                <video
+                  src={recording.blobUrl}
+                  controls
+                  className="w-full h-48 object-cover bg-surface-container-highest"
                 >
-                  <video
-                    src={recording.blobUrl}
-                    controls
-                    className="w-full h-48 rounded-lg mb-4 object-cover bg-black"
-                    alt={`Recording ${index + 1}`}
+                  Your browser does not support video playback.
+                </video>
+                <div className="p-4 flex justify-between items-center">
+                  <button
+                    onClick={() => handleDownload(recording.blobUrl, `recording-${index + 1}.webm`)}
+                    className="flex items-center gap-2 text-secondary text-sm font-semibold hover:underline"
                   >
-                    Your browser does not support video playback.
-                  </video>
-                  <div className="flex justify-between items-center">
-                    <button
-                      onClick={() => handleDownload(recording.blobUrl, `recording-${index + 1}.webm`)}
-                      className="text-[#6C3CE1] hover:text-[#5B31C7] flex items-center text-sm font-medium transition-colors"
-                      aria-label={`Download Recording ${index + 1}`}
-                    >
-                      <Download className="w-4 h-4 mr-1" /> Download
-                    </button>
-                    <button
-                      onClick={() => handleDelete(index)}
-                      className="text-[#EF4444] hover:text-[#DC2626] flex items-center text-sm font-medium transition-colors"
-                      aria-label={`Delete Recording ${index + 1}`}
-                    >
-                      <Trash className="w-4 h-4 mr-1" /> Delete
-                    </button>
-                  </div>
+                    <span className="material-symbols-outlined text-lg">download</span>
+                    Download
+                  </button>
+                  <button
+                    onClick={() => handleDelete(index)}
+                    className="flex items-center gap-2 text-error text-sm font-semibold hover:underline"
+                  >
+                    <span className="material-symbols-outlined text-lg">delete</span>
+                    Delete
+                  </button>
                 </div>
-              ))}
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="flex flex-col items-center justify-center pt-20 space-y-4">
+            <div className="w-20 h-20 rounded-full bg-surface-container-highest flex items-center justify-center">
+              <span className="material-symbols-outlined text-on-surface-variant text-3xl">videocam_off</span>
             </div>
-          ) : (
-            <div className="text-center mt-12">
-              <p className="text-[#64748B] text-sm">No recordings found.</p>
-            </div>
-          )}
-        </div>
-      </div>
+            <p className="text-on-surface-variant text-sm">No recordings found</p>
+          </div>
+        )}
+      </main>
+
+      <BottomNavBar />
     </div>
   );
 }

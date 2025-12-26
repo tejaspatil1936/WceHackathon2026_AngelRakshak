@@ -54,11 +54,11 @@ function AccountPage() {
   return (
     <div className="min-h-screen bg-[#F8FAFC] flex flex-col items-center justify-center px-6">
       {/* Logo */}
-      <img src={logo} alt="Sahayya Logo" className="h-12 mb-8" />
+      <img src={logo} alt="Angel Rakshak Logo" className="h-12 mb-8" />
 
       {/* Illustration Section */}
       <img src={Login} alt="Illustration" className="h-52 object-contain mb-6" />
-      <h2 className="text-2xl font-bold text-[#1E293B] mb-1">Sahayya</h2>
+      <h2 className="text-2xl font-bold text-[#1E293B] mb-1">Angel Rakshak</h2>
       <p className="text-sm text-[#64748B] mb-8 text-center">
         Your companion for safety and emergency assistance.
       </p>
@@ -95,7 +95,7 @@ function AccountPage() {
 
       {/* Footer Section */}
       <p className="text-xs text-[#94A3B8] mt-8">
-        © {new Date().getFullYear()} Sahayya. All rights reserved.
+        © {new Date().getFullYear()} Angel Rakshak. All rights reserved.
       </p>
     </div>
   );

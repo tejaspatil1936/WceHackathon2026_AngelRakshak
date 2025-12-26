@@ -16,7 +16,7 @@ const SahayyaChat = () => {
   const [messages, setMessages] = useState([
     {
       id: 1,
-      text: "Hi! I'm Sahayya AI Assistant. I'm here to help you with safety tips, emergency guidance, and answer any questions you have. How can I assist you today?",
+      text: "Hi! I'm Angel Rakshak AI Assistant. I'm here to help you with safety tips, emergency guidance, and answer any questions you have. How can I assist you today?",
       isBot: true,
       timestamp: new Date()
     }
@@ -47,7 +47,7 @@ const SahayyaChat = () => {
           messages: [
             {
               role: "system",
-              content: `You are Sahayya AI Assistant, a helpful chatbot for a women's safety app called "Sahayya". Your role is to:
+              content: `You are Angel Rakshak AI Assistant, a helpful chatbot for a women's safety app called "Angel Rakshak". Your role is to:
 
 1. Provide safety tips and advice for women
 2. Help with emergency situations and guidance  
@@ -92,12 +92,12 @@ Keep responses helpful, supportive, and focused on safety. Be empathetic and und
 
     // Safety tips
     if (lowerMessage.includes('safety') || lowerMessage.includes('tip') || lowerMessage.includes('secure')) {
-      return "🛡️ **Safety Tips** 🛡️\n\n• Share your location with trusted contacts\n• Stay in well-lit, populated areas\n• Trust your instincts - if something feels wrong, leave\n• Keep emergency contacts easily accessible\n• Use the Sahayya app's SOS feature\n• Avoid isolated areas, especially at night\n• Let someone know your plans and expected return time\n\nYour safety is our priority! 💜";
+      return "🛡️ **Safety Tips** 🛡️\n\n• Share your location with trusted contacts\n• Stay in well-lit, populated areas\n• Trust your instincts - if something feels wrong, leave\n• Keep emergency contacts easily accessible\n• Use the Angel Rakshak app's SOS feature\n• Avoid isolated areas, especially at night\n• Let someone know your plans and expected return time\n\nYour safety is our priority! 💜";
     }
 
     // App features
     if (lowerMessage.includes('app') || lowerMessage.includes('feature') || lowerMessage.includes('sahayya')) {
-      return "📱 **Sahayya App Features** 📱\n\n• **SOS Button**: Double-tap for emergency alerts\n• **Location Sharing**: Real-time location with trusted contacts\n• **Emergency Contacts**: Quick access to help\n• **Helpline Access**: Direct calling to support services\n• **Safety Tips**: Regular safety guidance\n• **AI Assistant**: That's me! Always here to help\n\nExplore all features to stay protected! 💜";
+      return "📱 **Angel Rakshak App Features** 📱\n\n• **SOS Button**: Double-tap for emergency alerts\n• **Location Sharing**: Real-time location with trusted contacts\n• **Emergency Contacts**: Quick access to help\n• **Helpline Access**: Direct calling to support services\n• **Safety Tips**: Regular safety guidance\n• **AI Assistant**: That's me! Always here to help\n\nExplore all features to stay protected! 💜";
     }
 
     // Contacts and helplines
@@ -112,11 +112,11 @@ Keep responses helpful, supportive, and focused on safety. Be empathetic and und
 
     // Greetings
     if (lowerMessage.includes('hello') || lowerMessage.includes('hi') || lowerMessage.includes('hey')) {
-      return "Hello! 👋 I'm your Sahayya AI Assistant. I'm here to help with:\n\n• Safety tips and advice\n• Emergency guidance\n• App feature explanations\n• Mental health support\n• Helpline information\n\nWhat would you like to know about? 💜";
+      return "Hello! 👋 I'm your Angel Rakshak AI Assistant. I'm here to help with:\n\n• Safety tips and advice\n• Emergency guidance\n• App feature explanations\n• Mental health support\n• Helpline information\n\nWhat would you like to know about? 💜";
     }
 
     // Default response
-    return "I'm here to help with safety advice, emergency guidance, and app support. You can ask me about:\n\n• Safety tips for different situations\n• How to use Sahayya app features\n• Emergency contacts and helplines\n• Mental health resources\n• Personal safety strategies\n\nWhat specific help do you need today? 💜";
+    return "I'm here to help with safety advice, emergency guidance, and app support. You can ask me about:\n\n• Safety tips for different situations\n• How to use Angel Rakshak app features\n• Emergency contacts and helplines\n• Mental health resources\n• Personal safety strategies\n\nWhat specific help do you need today? 💜";
   };
 
   const handleSendMessage = async () => {
@@ -202,7 +202,7 @@ Keep responses helpful, supportive, and focused on safety. Be empathetic and und
           <div className="bg-[#6C3CE1] text-white p-4 rounded-t-2xl flex justify-between items-center flex-shrink-0">
             <div className="flex items-center space-x-2">
               <Bot className="w-5 h-5" />
-              <span className="font-semibold text-sm">Sahayya AI</span>
+              <span className="font-semibold text-sm">Angel Rakshak AI</span>
             </div>
             <button
               onClick={() => setIsOpen(false)}
@@ -221,8 +221,8 @@ Keep responses helpful, supportive, and focused on safety. Be empathetic and und
               >
                 <div
                   className={`max-w-[80%] p-3 text-sm leading-relaxed ${message.isBot
-                      ? 'bg-white border border-[#E2E8F0] rounded-2xl rounded-tl-sm text-[#1E293B]'
-                      : 'bg-[#6C3CE1] text-white rounded-2xl rounded-tr-sm'
+                    ? 'bg-white border border-[#E2E8F0] rounded-2xl rounded-tl-sm text-[#1E293B]'
+                    : 'bg-[#6C3CE1] text-white rounded-2xl rounded-tr-sm'
                     }`}
                 >
                   <div className="whitespace-pre-line">{message.text}</div>

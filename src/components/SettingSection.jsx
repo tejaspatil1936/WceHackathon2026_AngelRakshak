@@ -1,127 +1,119 @@
 import React, { useState } from "react";
-import { UserIcon, BellIcon, PhoneIcon, CogIcon, LockClosedIcon } from "@heroicons/react/solid";
-import NavBar from "../components/Navbar";
+import { useNavigate, Link } from "react-router-dom";
+import { auth } from "../firebase";
+import { signOut } from "firebase/auth";
 
 const SettingSection = () => {
+  const navigate = useNavigate();
   const [notifications, setNotifications] = useState(true);
-  const [emergencyContact, setEmergencyContact] = useState("+1 (800) 123-4567");
 
-  const handleNotificationsChange = () => {
-    setNotifications(!notifications);
+  const handleLogout = async () => {
+    try {
+      await signOut(auth);
+      localStorage.clear();
+      navigate('/splash-screen');
+    } catch (err) {
+      console.error('Logout error:', err);
+    }
   };
 
-  const handleEmergencyContactChange = (event) => {
-    setEmergencyContact(event.target.value);
-  };
+  const settingItems = [
+    {
+      icon: 'person',
+      title: 'Profile Settings',
+      desc: 'Manage your personal profile information',
+      action: () => navigate('/profile'),
+    },
+    {
+      icon: 'group',
+      title: 'Emergency Contacts',
+      desc: 'Manage your trusted safety circle',
+      action: () => navigate('/addContacts'),
+    },
+    {
+      icon: 'call',
+      title: 'Helplines',
+      desc: 'View emergency helpline numbers',
+      action: () => navigate('/helpline'),
+    },
+    {
+      icon: 'help',
+      title: 'Help & Support',
+      desc: 'FAQs and support information',
+      action: () => navigate('/helpSection'),
+    },
+  ];
 
   return (
-    <div>
-      <NavBar />
-      <div className="min-h-screen bg-[#F8FAFC] pt-20 p-5">
-        <div className="max-w-lg mx-auto">
-          <h1 className="text-2xl font-bold text-[#1E293B] mb-6">
-            Settings
-          </h1>
+    <div className="min-h-screen bg-background text-on-surface font-body">
+      {/* Header */}
+      <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-xl border-b border-white/5 px-6 py-5 flex items-center gap-4">
+        <button onClick={() => navigate(-1)} className="w-10 h-10 rounded-full bg-surface-container-highest/50 flex items-center justify-center active:scale-95 transition-transform">
+          <span className="material-symbols-outlined text-on-surface">arrow_back</span>
+        </button>
+        <h1 className="font-headline text-2xl font-bold tracking-tight">Settings</h1>
+      </header>
 
-          <div className="space-y-3">
-            {/* Profile Section */}
-            <div className="bg-white rounded-xl border border-[#E2E8F0] p-4 hover:bg-[#F8FAFC] transition-colors">
-              <div className="flex items-center space-x-4">
-                <UserIcon className="h-6 w-6 text-[#6C3CE1]" />
-                <div>
-                  <h3 className="text-base font-medium text-[#1E293B]">Profile Settings</h3>
-                  <p className="mt-0.5 text-sm text-[#64748B]">
-                    Manage your personal profile information and preferences.
-                  </p>
-                </div>
-              </div>
+      <main className="px-6 py-6 max-w-lg mx-auto space-y-3">
+        {/* Setting Items */}
+        {settingItems.map((item, i) => (
+          <button
+            key={i}
+            onClick={item.action}
+            className="w-full glass-card rounded-lg p-5 flex items-center gap-4 hover:bg-white/5 transition-colors text-left"
+          >
+            <div className="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center flex-shrink-0">
+              <span className="material-symbols-outlined text-secondary">{item.icon}</span>
             </div>
-
-            {/* Notification Settings */}
-            <div className="bg-white rounded-xl border border-[#E2E8F0] p-4 hover:bg-[#F8FAFC] transition-colors">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center space-x-4">
-                  <BellIcon className="h-6 w-6 text-[#6C3CE1]" />
-                  <h3 className="text-base font-medium text-[#1E293B]">Notifications</h3>
-                </div>
-                <input
-                  type="checkbox"
-                  checked={notifications}
-                  onChange={handleNotificationsChange}
-                  className="h-5 w-5 accent-[#6C3CE1] rounded"
-                />
-              </div>
-              <p className="mt-2 text-sm text-[#64748B] ml-10">
-                Enable or disable notifications based on your preferences.
-              </p>
+            <div>
+              <h3 className="font-headline font-semibold text-on-surface text-sm">{item.title}</h3>
+              <p className="text-on-surface-variant text-xs mt-0.5">{item.desc}</p>
             </div>
+            <span className="material-symbols-outlined text-outline ml-auto">chevron_right</span>
+          </button>
+        ))}
 
-            {/* Emergency Contact Settings */}
-            <div className="bg-white rounded-xl border border-[#E2E8F0] p-4 hover:bg-[#F8FAFC] transition-colors">
-              <div className="flex items-center space-x-4">
-                <PhoneIcon className="h-6 w-6 text-[#6C3CE1]" />
-                <div>
-                  <h3 className="text-base font-medium text-[#1E293B]">Emergency Contact</h3>
-                  <p className="mt-0.5 text-sm text-[#64748B]">
-                    Update your emergency contact details for quick access.
-                  </p>
-                </div>
-              </div>
-              <input
-                type="text"
-                value={emergencyContact}
-                onChange={handleEmergencyContactChange}
-                className="mt-3 w-full bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl px-4 py-3 text-sm text-[#1E293B] placeholder-[#94A3B8] focus:border-[#6C3CE1] focus:ring-2 focus:ring-[#6C3CE1]/20 outline-none"
-                placeholder="Enter emergency contact number"
-              />
+        {/* Notifications Toggle */}
+        <div className="glass-card rounded-lg p-5 flex items-center justify-between">
+          <div className="flex items-center gap-4">
+            <div className="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center">
+              <span className="material-symbols-outlined text-secondary">notifications</span>
             </div>
-
-            {/* General Settings */}
-            <div className="bg-white rounded-xl border border-[#E2E8F0] p-4 hover:bg-[#F8FAFC] transition-colors">
-              <div className="flex items-center space-x-4">
-                <CogIcon className="h-6 w-6 text-[#6C3CE1]" />
-                <div>
-                  <h3 className="text-base font-medium text-[#1E293B]">General Settings</h3>
-                  <p className="mt-0.5 text-sm text-[#64748B]">
-                    Adjust general settings, such as theme, privacy, and security.
-                  </p>
-                </div>
-              </div>
-              <div className="mt-3 space-y-3 ml-10">
-                <div className="flex justify-between items-center">
-                  <p className="text-sm text-[#1E293B]">Dark Mode</p>
-                  <input
-                    type="checkbox"
-                    className="h-5 w-5 accent-[#6C3CE1] rounded"
-                  />
-                </div>
-                <div className="flex justify-between items-center">
-                  <p className="text-sm text-[#1E293B]">Change Password</p>
-                  <button className="text-[#6C3CE1] text-sm font-medium hover:underline">Change</button>
-                </div>
-              </div>
-            </div>
-
-            {/* Security Section */}
-            <div className="bg-white rounded-xl border border-[#E2E8F0] p-4 hover:bg-[#F8FAFC] transition-colors">
-              <div className="flex items-center space-x-4">
-                <LockClosedIcon className="h-6 w-6 text-[#6C3CE1]" />
-                <div>
-                  <h3 className="text-base font-medium text-[#1E293B]">Security</h3>
-                  <p className="mt-0.5 text-sm text-[#64748B]">
-                    Manage your account security settings.
-                  </p>
-                </div>
-              </div>
-              <div className="mt-3">
-                <button className="w-full bg-[#6C3CE1] hover:bg-[#5B31C7] text-white py-3 rounded-xl text-sm font-medium transition-colors">
-                  Enable Two-Factor Authentication
-                </button>
-              </div>
+            <div>
+              <h3 className="font-headline font-semibold text-on-surface text-sm">Notifications</h3>
+              <p className="text-on-surface-variant text-xs mt-0.5">Enable push notifications</p>
             </div>
           </div>
+          <button
+            onClick={() => setNotifications(!notifications)}
+            className={`relative w-12 h-7 rounded-full transition-colors ${notifications ? 'bg-secondary' : 'bg-surface-container-highest'}`}
+          >
+            <div className={`absolute top-0.5 w-6 h-6 bg-white rounded-full shadow transition-transform ${notifications ? 'translate-x-5' : 'translate-x-0.5'}`}></div>
+          </button>
         </div>
-      </div>
+
+        {/* App Info */}
+        <div className="glass-card rounded-lg p-5 flex items-center gap-4">
+          <div className="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center">
+            <span className="material-symbols-outlined text-on-surface-variant">info</span>
+          </div>
+          <div>
+            <h3 className="font-headline font-semibold text-on-surface text-sm">Angel Rakshak</h3>
+            <p className="text-on-surface-variant text-xs mt-0.5">Version 1.0.0</p>
+          </div>
+        </div>
+
+        {/* Logout */}
+        <button
+          onClick={handleLogout}
+          className="w-full glass-card rounded-lg p-5 flex items-center gap-4 hover:bg-error/5 transition-colors mt-6 border border-error/10"
+        >
+          <div className="w-10 h-10 rounded-full bg-error/10 flex items-center justify-center">
+            <span className="material-symbols-outlined text-error">logout</span>
+          </div>
+          <span className="font-headline font-semibold text-error text-sm">Sign Out</span>
+        </button>
+      </main>
     </div>
   );
 };

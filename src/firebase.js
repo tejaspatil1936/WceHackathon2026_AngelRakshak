@@ -1,28 +1,24 @@
 import { initializeApp, getApp, getApps } from "firebase/app";
 import { getFirestore } from "firebase/firestore";
 import { getDatabase } from "firebase/database";
-import { getAuth } from "firebase/auth";
-import { getAnalytics } from "firebase/analytics";
+import { getAuth, RecaptchaVerifier, signInWithPhoneNumber } from "firebase/auth";
 
-// Firebase configuration
+// Firebase configuration from env
 const firebaseConfig = {
-  apiKey: "AIzaSyDUcgVwhAeMRYr57I5ZbizIsZvVZtvDqBk",
-  authDomain: "newapp-2c597.firebaseapp.com",
-  projectId: "newapp-2c597",
-  storageBucket: "newapp-2c597.firebasestorage.app",
-  messagingSenderId: "880082219668",
-  appId: "1:880082219668:web:8baf9071b8d738993f7a81",
-  measurementId: "G-QV673W0ZZD",
-  databaseURL: "https://newapp-2c597-default-rtdb.firebaseio.com",
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+  appId: import.meta.env.VITE_FIREBASE_APP_ID,
 };
 
 // Check if Firebase app is already initialized
 const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
 
-// Initialize other Firebase services
+// Initialize Firebase services
 const db = getFirestore(app);
 const database = getDatabase(app);
 const auth = getAuth(app);
-const analytics = typeof window !== "undefined" && getAnalytics(app);
 
-export { app, auth, db, database, analytics };
+export { app, auth, db, database, RecaptchaVerifier, signInWithPhoneNumber };

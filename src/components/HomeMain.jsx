@@ -1,375 +1,511 @@
-// main code 
-import { useState, useEffect, useRef } from "react";
-import { MapPin, Phone, Navigation } from "lucide-react";
-import Map, { Marker } from "react-map-gl";
-import "mapbox-gl/dist/mapbox-gl.css";
-import { useNavigate } from "react-router-dom";
-import SidebarWithNavbar from "./SidebarWithNavbar"
-import SahayyaChat from "../components/SahayyaChat";
-import { FaBell } from "react-icons/fa"; // Bell icon from react-icons
-import buzzer from "../assets/buzzer.mp3"
+import React, { useState, useEffect, useRef } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { auth, db } from '../firebase';
+import { doc, getDoc, collection, getDocs } from 'firebase/firestore';
+import BottomNavBar from './BottomNavBar';
 
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:3002';
+const TELEGRAM_BOT_TOKEN = import.meta.env.VITE_TELEGRAM_BOT_TOKEN;
+const TELEGRAM_CHAT_ID = '-5296195970';
 
-const MAPBOX_TOKEN =
-  "pk.eyJ1IjoidGVqYXMxOTM2IiwiYSI6ImNtNXk1b3p6aTBmN3oycW45anIxeGIyeGYifQ.g8zrtImUGHjJyyp0vn1fmA"; // Replace with your Mapbox token
-// Primary Telegram Bot Configuration
-const TELEGRAM_BOT_TOKEN_1 =
-  "7885100490:AAH_dz4DXJBQhZyQo2VfpoEfhjK5sMwLBEk"; // Primary Telegram bot token
-const TELEGRAM_CHAT_ID_1 = "7329742224"; // Primary Telegram chat ID
-
-// Secondary Telegram Bot Configuration
-const TELEGRAM_BOT_TOKEN_2 =
-  "8511036351:AAGqqTnl_vx91YBQROCE0PnqVrZQ5BES2Ek"; // Secondary Telegram bot token
-const TELEGRAM_CHAT_ID_2 = "7337758949"; // Secondary Telegram chat ID (you can change this if different)
-
-export default function Home() {
-  const lastClickTime = useRef(0); // Track the last click time
-  const doubleClickThreshold = 300; // Time limit (in milliseconds) for double-click detection
-  let shakeThreshold = 20; // Adjust this value based on the intensity of the shake
-
-  const [currentLocation, setCurrentLocation] = useState({
-    latitude: 20.5937, // Default to India's center
-    longitude: 78.9629,
-  });
-  const [locationReady, setLocationReady] = useState(false);
-  const [mapViewState, setMapViewState] = useState({
-    latitude: 20.5937,
-    longitude: 78.9629,
-    zoom: 13,
-  });
-  const [isRecording, setIsRecording] = useState(false);
-
+const HomeMain = () => {
   const navigate = useNavigate();
+  const [userName, setUserName] = useState('');
+  const [contacts, setContacts] = useState([]);
+  const [sosActive, setSosActive] = useState(false);
+  const [recording, setRecording] = useState(false);
+  const [recordingStatus, setRecordingStatus] = useState('');
+  const [showHelplines, setShowHelplines] = useState(false);
+  const mediaRecorderRef = useRef(null);
+  const videoChunksRef = useRef([]);
+  const streamRef = useRef(null);
 
-  let mediaRecorder = null;
-  let videoChunks = [];
-  let mediaStream = null;
-
-  const handleLocationSharingClick = () => {
-    navigate("/locationSharing");
-  };
-
-  const handleHelplineButtonClick = () => {
-    navigate("/helpline");
-  };
-
-  const sendLocationToTelegram = async () => {
-    const mapsLink = `https://www.google.com/maps?q=${currentLocation.latitude},${currentLocation.longitude}`;
-    const message = `📍 **Emergency Location Alert!**\nLatitude: ${currentLocation.latitude}\nLongitude: ${currentLocation.longitude}\n[View on Maps](${mapsLink})\n\n🚨 This is an automated emergency alert from Sahayya`;
-
-    // Send to Primary Telegram Bot
-    const telegramApiUrl1 = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN_1}/sendMessage`;
-
-    // Send to Secondary Telegram Bot
-    const telegramApiUrl2 = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN_2}/sendMessage`;
-
-    const sendToBot = async (apiUrl, chatId, botName) => {
-      try {
-        const response = await fetch(apiUrl, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            chat_id: chatId,
-            text: message,
-            parse_mode: "Markdown",
-          }),
-        });
-
-        if (response.ok) {
-          console.log(`Location sent to ${botName} successfully!`);
-        } else {
-          console.error(`Failed to send location to ${botName}`);
-        }
-      } catch (error) {
-        console.error(`Error sending location to ${botName}:`, error);
-      }
-    };
-
-    // Send to both bots simultaneously for redundancy
-    await Promise.all([
-      sendToBot(telegramApiUrl1, TELEGRAM_CHAT_ID_1, "Primary Telegram Bot"),
-      sendToBot(telegramApiUrl2, TELEGRAM_CHAT_ID_2, "Secondary Telegram Bot")
-    ]);
-  };
-
-  const sendVideoToTelegram = async (blob) => {
-    // Send to Primary Telegram Bot
-    const telegramApiUrl1 = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN_1}/sendVideo`;
-
-    // Send to Secondary Telegram Bot
-    const telegramApiUrl2 = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN_2}/sendVideo`;
-
-    const sendVideoToBot = async (apiUrl, chatId, botName) => {
-      const formData = new FormData();
-      formData.append("chat_id", chatId);
-      formData.append("video", blob, "emergency_recording.webm");
-      formData.append("caption", "🚨 Emergency Video Recording from Sahayya\n📅 " + new Date().toLocaleString());
-
-      try {
-        const response = await fetch(apiUrl, {
-          method: "POST",
-          body: formData,
-        });
-
-        if (response.ok) {
-          console.log(`Video sent to ${botName} successfully!`);
-        } else {
-          console.error(`Failed to send video to ${botName}`);
-        }
-      } catch (error) {
-        console.error(`Error sending video to ${botName}:`, error);
-      }
-    };
-
-    // Send to both bots simultaneously for redundancy
-    await Promise.all([
-      sendVideoToBot(telegramApiUrl1, TELEGRAM_CHAT_ID_1, "Primary Telegram Bot"),
-      sendVideoToBot(telegramApiUrl2, TELEGRAM_CHAT_ID_2, "Secondary Telegram Bot")
-    ]);
-  };
-
-  const startRecording = async () => {
-    try {
-      mediaStream = await navigator.mediaDevices.getUserMedia({ video: true });
-      mediaRecorder = new MediaRecorder(mediaStream);
-      mediaRecorder.ondataavailable = (event) => {
-        videoChunks.push(event.data);
-      };
-
-      mediaRecorder.onstop = async () => {
-        const blob = new Blob(videoChunks, { type: "video/webm" });
-        videoChunks = [];
-        sendVideoToTelegram(blob); // Send video to Telegram
-      };
-
-      mediaRecorder.start();
-      setIsRecording(true);
-
-      // Record for 10 seconds and send the video to Telegram
-      videoSendInterval = setInterval(() => {
-        if (mediaRecorder.state === "recording") {
-          mediaRecorder.stop();
-          mediaRecorder.start();
-        }
-      }, 10000); // Stop and start recording every 10 seconds
-
-      // Share location every 10 seconds while recording
-      locationInterval = setInterval(() => {
-        sendLocationToTelegram();
-      }, 10000); // Share location every 10 seconds
-    } catch (error) {
-      console.error("Error starting recording:", error);
-    }
-  };
-
-  const stopRecording = () => {
-    if (mediaRecorder && mediaRecorder.state === "recording") {
-      clearInterval(recordingInterval); // Stop the recording interval
-      clearInterval(locationInterval); // Stop location sharing interval
-      clearInterval(videoSendInterval); // Stop video sending interval
-      mediaRecorder.stop();
-      setIsRecording(false); // Set the button back to SOS
-      mediaStream.getTracks().forEach((track) => track.stop()); // Stop the camera stream
-    }
-  };
-
-  const handleSOSButtonClick = async () => {
-    const currentTime = Date.now();
-    const timeDifference = currentTime - lastClickTime.current;
-
-    if (timeDifference < doubleClickThreshold) {
-      console.log("Button double-clicked!");
-
-      if (isRecording) {
-        stopRecording();
-      } else {
-        startRecording();
-        await sendLocationToTelegram();
-      }
-
-      setIsRecording(!isRecording);
-    }
-
-    lastClickTime.current = currentTime;
-  };
-
-
-
-  const [isPlaying, setIsPlaying] = useState(false);
-  const audioRef = useRef(null); // Reference for the audio instance
-
-  const handleAlert = async () => {
-    // Play alert sound
-    if (!isPlaying) {
-      try {
-        audioRef.current = new Audio(buzzer);
-        await audioRef.current.play();
-        setIsPlaying(true);
-
-        // Reset when audio ends
-        audioRef.current.onended = () => setIsPlaying(false);
-      } catch (error) {
-        console.error('Error playing audio:', error);
-        setIsPlaying(false);
-      }
-    } else {
-      // Stop the alert sound if it's already playing
-      audioRef.current.pause();
-      audioRef.current.currentTime = 0;
-      setIsPlaying(false);
-    }
-
-    // Trigger the Firebase Cloud Function
-    try {
-      const triggerAlert = httpsCallable(functions, 'triggerAlert');
-      await triggerAlert({ userId: 'exampleUserId123' });
-      console.log('Alert triggered successfully in the background.');
-    } catch (error) {
-      console.error('Error triggering alert:', error);
-      alert('Failed to trigger alert in the background.');
-    }
-  };
-  // Detect shaking of the device
+  // Load user data
   useEffect(() => {
-    const handleShake = (event) => {
-      const acceleration = event.accelerationIncludingGravity;
-      const totalAcceleration = Math.sqrt(
-        acceleration.x * acceleration.x +
-        acceleration.y * acceleration.y +
-        acceleration.z * acceleration.z
-      );
+    const loadData = async () => {
+      const localName = localStorage.getItem('userName');
+      if (localName) setUserName(localName);
 
-      if (totalAcceleration > shakeThreshold) {
-        handleSOSButtonClick();
+      const user = auth.currentUser;
+      if (user) {
+        try {
+          const userDoc = await getDoc(doc(db, 'users', user.uid));
+          if (userDoc.exists()) {
+            setUserName(userDoc.data().name || localName || 'User');
+          }
+          const contactsSnap = await getDocs(collection(db, 'users', user.uid, 'contacts'));
+          const contactsList = [];
+          contactsSnap.forEach((d) => contactsList.push({ id: d.id, ...d.data() }));
+          setContacts(contactsList);
+        } catch (err) {
+          console.error('Error loading data:', err);
+        }
       }
     };
-
-    window.addEventListener("devicemotion", handleShake);
-
-    return () => {
-      window.removeEventListener("devicemotion", handleShake);
-    };
+    loadData();
   }, []);
 
-  const getCurrentLocation = () => {
-    if (navigator.geolocation) {
-      navigator.geolocation.getCurrentPosition(
-        (position) => {
-          const newLocation = {
-            latitude: position.coords.latitude,
-            longitude: position.coords.longitude,
-          };
-          setCurrentLocation(newLocation);
-          setMapViewState({
-            latitude: newLocation.latitude,
-            longitude: newLocation.longitude,
-            zoom: 15, // Zoom in closer when we have the actual location
+  // SOS Double-Tap
+  const lastTapRef = useRef(0);
+
+  const handleSOSTap = () => {
+    const now = Date.now();
+    if (now - lastTapRef.current < 400) {
+      // Double tap detected
+      triggerSOS();
+    }
+    lastTapRef.current = now;
+  };
+
+  // ─── VIDEO RECORDING (loops every 15s) ──────────────────
+  const sosActiveRef = useRef(false); // track SOS active state for the loop
+
+  const startVideoLoop = async () => {
+    try {
+      setRecordingStatus('Checking permissions...');
+      
+      // Request native camera permissions (essential for Capacitor Android wrapper)
+      try {
+        const { Camera } = await import('@capacitor/camera');
+        const permStatus = await Camera.requestPermissions({ permissions: ['camera'] });
+        console.log('Native camera permission:', permStatus);
+      } catch (capErr) {
+        console.warn('Capacitor camera request failed (expected on web):', capErr);
+      }
+
+      setRecordingStatus('Starting camera...');
+      let stream;
+      try {
+        // Attempt 1: Back camera + Audio
+        stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: 'environment' } },
+          audio: true,
+        });
+      } catch (e1) {
+        console.warn('Attempt 1 failed:', e1);
+        try {
+          // Attempt 2: Any camera + Audio
+          stream = await navigator.mediaDevices.getUserMedia({
+            video: true,
+            audio: true,
           });
-          setLocationReady(true);
-        },
-        (error) => {
-          console.error("Error getting location:", error.message);
-          // Keep default location if geolocation fails
-          setLocationReady(true);
+        } catch (e2) {
+          console.warn('Attempt 2 failed, falling back to video ONLY (Microphone permission likely denied):', e2);
+          // Attempt 3: Any camera, NO Audio! (Fixes "Permission denied" if Mic is blocked)
+          stream = await navigator.mediaDevices.getUserMedia({
+            video: true,
+            audio: false,  // CRITICAL FIX: Android WebView often fails here if mic permission isn't granted natively
+          });
         }
-      );
-    } else {
-      alert("Geolocation is not supported by this browser.");
-      setLocationReady(true);
+      }
+      
+      streamRef.current = stream;
+      sosActiveRef.current = true;
+      recordNextClip(stream);
+    } catch (err) {
+      console.error('Camera final error:', err);
+      // Show EXACT error message so user can understand why it failed
+      setRecordingStatus(`Cam Error: ${err.name} - ${err.message}`);
+      // Fallback: keep SOS active
+      setTimeout(() => setRecordingStatus('SOS active without camera'), 4000);
     }
   };
 
-  const recenterMap = () => {
-    getCurrentLocation();
+  const recordNextClip = (stream) => {
+    if (!sosActiveRef.current || !stream.active) {
+      stopVideoLoop();
+      return;
+    }
+
+    videoChunksRef.current = [];
+    
+    // Find supported codec for Android WebView
+    const types = [
+      'video/webm;codecs=vp8,opus',
+      'video/webm;codecs=vp9,opus',
+      'video/webm',
+      'video/mp4'
+    ];
+    let mimeType = types.find(type => MediaRecorder.isTypeSupported(type)) || '';
+    
+    const mediaRecorder = new MediaRecorder(stream, mimeType ? { mimeType } : undefined);
+
+    mediaRecorder.ondataavailable = (e) => {
+      if (e.data.size > 0) videoChunksRef.current.push(e.data);
+    };
+
+    mediaRecorder.onstop = async () => {
+      setRecordingStatus('Sending clip...');
+      const ext = mimeType.includes('mp4') ? 'mp4' : 'webm';
+      const fileMime = mimeType.includes('mp4') ? 'video/mp4' : 'video/webm';
+      const blob = new Blob(videoChunksRef.current, { type: fileMime });
+
+      // Save to recording history
+      try {
+        const blobUrl = URL.createObjectURL(blob);
+        const history = JSON.parse(localStorage.getItem('recordingHistory') || '[]');
+        history.unshift({ id: Date.now(), blobUrl, timestamp: new Date().toISOString() });
+        localStorage.setItem('recordingHistory', JSON.stringify(history));
+      } catch (e) { console.error(e); }
+
+      // Send to Telegram
+      if (blob.size > 0) {
+        await sendVideoToTelegram(blob, ext);
+      }
+
+      // Start next clip if SOS is still active
+      if (sosActiveRef.current && stream.active) {
+        setRecordingStatus('Recording next clip...');
+        recordNextClip(stream);
+      } else {
+        stopVideoLoop();
+      }
+    };
+
+    mediaRecorderRef.current = mediaRecorder;
+    mediaRecorder.start(1000);
+    setRecording(true);
+    setRecordingStatus('📹 Recording evidence...');
+
+    // Stop this clip after 15 seconds
+    setTimeout(() => {
+      if (mediaRecorder.state !== 'inactive') {
+        mediaRecorder.stop();
+      }
+    }, 15000);
   };
 
+  const stopVideoLoop = () => {
+    sosActiveRef.current = false;
+    if (mediaRecorderRef.current && mediaRecorderRef.current.state !== 'inactive') {
+      mediaRecorderRef.current.stop();
+    }
+    if (streamRef.current) {
+      streamRef.current.getTracks().forEach(t => t.stop());
+      streamRef.current = null;
+    }
+    setRecording(false);
+    setRecordingStatus('');
+  };
+
+  const sendVideoToTelegram = async (blob, ext = 'webm') => {
+    if (!TELEGRAM_BOT_TOKEN) {
+      console.error('No Telegram bot token');
+      return;
+    }
+
+    try {
+      setRecordingStatus('Sending video to guardians...');
+      const user = auth.currentUser;
+      const name = userName || 'Unknown User';
+      const phone = user?.phoneNumber || localStorage.getItem('userPhone') || 'Unknown';
+
+      let lat = 0, lng = 0;
+      try {
+        const pos = await new Promise((res, rej) =>
+          navigator.geolocation.getCurrentPosition(res, rej, { timeout: 3000 })
+        );
+        lat = pos.coords.latitude;
+        lng = pos.coords.longitude;
+      } catch (e) {}
+
+      const mapsLink = `https://maps.google.com/?q=${lat},${lng}`;
+      const caption = `🚨 SOS VIDEO EVIDENCE 🚨\n\nName: ${name}\nPhone: ${phone}\nLocation: ${mapsLink}\nTime: ${new Date().toLocaleString()}`;
+
+      const formData = new FormData();
+      formData.append('chat_id', TELEGRAM_CHAT_ID);
+      formData.append('video', blob, `sos_evidence.${ext}`);
+      formData.append('caption', caption);
+      formData.append('supports_streaming', 'true');
+
+      const res = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendVideo`, {
+        method: 'POST',
+        body: formData,
+      });
+
+      if (res.ok) {
+        setRecordingStatus('✅ Video sent!');
+        console.log('Video sent to Telegram');
+      } else {
+        const errData = await res.json();
+        console.error('Telegram video error:', errData);
+        setRecordingStatus('Video send failed');
+      }
+    } catch (err) {
+      console.error('Video send error:', err);
+      setRecordingStatus('Video send failed');
+    }
+
+    setTimeout(() => setRecordingStatus(''), 4000);
+  };
+
+  // ─── TRIGGER SOS ───────────────────────────────────────
+  const triggerSOS = async () => {
+    setSosActive(true);
+
+    // 1. Start continuous video recording loop
+    startVideoLoop();
+
+    // 2. Get location
+    let lat = 0, lng = 0;
+    try {
+      const pos = await new Promise((resolve, reject) =>
+        navigator.geolocation.getCurrentPosition(resolve, reject, { timeout: 5000 })
+      );
+      lat = pos.coords.latitude;
+      lng = pos.coords.longitude;
+    } catch (e) {
+      console.error('Location error:', e);
+    }
+
+    const user = auth.currentUser;
+    const phone = user?.phoneNumber || localStorage.getItem('userPhone') || 'Unknown';
+    const name = userName || 'Unknown User';
+
+    // 3. Call backend SOS for SMS
+    try {
+      await fetch(`${BACKEND_URL}/api/sos`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name, phone,
+          latitude: lat, longitude: lng,
+          contacts: contacts.map(c => c.phone).filter(Boolean),
+          timestamp: new Date().toISOString()
+        })
+      });
+    } catch (err) {
+      console.error('SOS backend error:', err);
+    }
+
+    // 4. Send text alert to Telegram (video follows separately)
+    try {
+      const mapsLink = `https://maps.google.com/?q=${lat},${lng}`;
+      const text = `🚨 SOS ALERT 🚨\n\nName: ${name}\nPhone: ${phone}\nLocation: ${mapsLink}\nTime: ${new Date().toLocaleString()}\n\n📹 Video evidence recording — will follow shortly...`;
+
+      await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, text })
+      });
+    } catch (err) {
+      console.error('Telegram text error:', err);
+    }
+
+    // 5. Send location pin to Telegram
+    try {
+      await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendLocation`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, latitude: lat, longitude: lng })
+      });
+    } catch (err) {
+      console.error('Telegram location error:', err);
+    }
+
+    // 6. Native SMS Fallback (Free, uses user's carrier plan)
+    if (contacts.length > 0) {
+      try {
+        const isAndroid = /Android/i.test(navigator.userAgent);
+        const separator = isAndroid ? ';' : ',';
+        const phonesStr = contacts.map(c => c.phone).filter(Boolean).join(separator);
+        
+        const mapsLink = `https://maps.google.com/?q=${lat},${lng}`;
+        const message = `🚨 I need help! My location: ${mapsLink}`;
+        
+        const smsUri = `sms:${phonesStr}?body=${encodeURIComponent(message)}`;
+        window.open(smsUri, '_self');
+      } catch (err) {
+        console.error('Failed to open native SMS app:', err);
+      }
+    }
+
+    // NOTE: SOS stays active until user stops it or leaves the page
+    // Videos keep recording and sending every 15 seconds
+  };
+
+  // Cleanup on unmount
   useEffect(() => {
-    getCurrentLocation();
+    return () => stopVideoLoop();
   }, []);
 
   return (
-    <div className="relative min-h-screen bg-[#F8FAFC]">
-      <SidebarWithNavbar />
-      <div className="pt-16 px-2 sm:px-4 md:px-8 pb-20 sm:pb-24 flex-grow">
-        <div className="w-full h-full relative">
-          <Map
-            {...mapViewState}
-            onMove={evt => setMapViewState(evt.viewState)}
-            style={{ width: "100%", height: "calc(100vh - 130px)" }}
-            mapStyle="mapbox://styles/mapbox/streets-v11"
-            mapboxAccessToken={MAPBOX_TOKEN}
-          >
-            {locationReady && (
-              <>
-                <Marker
-                  latitude={currentLocation.latitude}
-                  longitude={currentLocation.longitude}
-                  anchor="bottom"
-                >
-                  <MapPin className="text-red-500 w-6 h-6" />
-                </Marker>
-
-              </>
-            )}
-          </Map>
-
-          {/* Recenter button */}
-          <button
-            onClick={recenterMap}
-            className="absolute top-4 right-4 bg-white hover:bg-[#F8FAFC] text-[#1E293B] p-2.5 rounded-xl shadow-sm border border-[#E2E8F0] transition-colors z-10"
-            title="Center on my location"
-          >
-            <Navigation className="w-5 h-5" />
-          </button>
+    <div className="bg-background text-on-surface font-body selection:bg-primary selection:text-on-primary-fixed min-h-screen pb-32">
+      {/* Top App Bar */}
+      <header className="bg-transparent backdrop-blur-xl fixed top-0 z-50 flex justify-between items-center w-full px-8 py-6">
+        <div className="flex flex-col">
+          <span className="text-on-surface-variant font-body text-xs mb-1">Welcome back,</span>
+          <h1 className="font-headline text-2xl font-bold tracking-tight text-on-surface">
+            Welcome, {userName || 'User'}
+          </h1>
         </div>
-        <div className="bg-white border-t border-[#E2E8F0] p-3 fixed bottom-0 left-0 right-0 z-50">
-          <div className="flex justify-around items-center max-w-md mx-auto">
-            <div className="flex flex-col items-center min-w-0">
-              <div
-                className="bg-[#6C3CE1] text-white p-2.5 rounded-xl cursor-pointer hover:bg-[#5B31C7] transition-colors"
-                onClick={handleLocationSharingClick}
-              >
-                <MapPin className="w-5 h-5" />
+        <Link to="/settingSection" className="material-symbols-outlined text-primary text-2xl hover:opacity-80 transition-opacity active:scale-95 duration-200">
+          settings
+        </Link>
+      </header>
+
+      <main className="px-5 space-y-8 mt-24 animate-fadeIn">
+        {/* Safety Status Card */}
+        <section className={`glass-card rounded-lg p-6 flex items-center gap-5 transition-all duration-500 ${sosActive ? 'border-2 border-error shadow-[0_0_30px_rgba(213,61,24,0.3)]' : ''}`}>
+          <div className={`w-12 h-12 rounded-full flex items-center justify-center ${sosActive ? 'bg-error/20' : 'bg-[#34D399]/20'}`}>
+            <span className={`material-symbols-outlined text-3xl ${sosActive ? 'text-error' : 'text-[#34D399]'}`} style={{ fontVariationSettings: "'FILL' 1" }}>
+              {sosActive ? 'emergency' : 'check_circle'}
+            </span>
+          </div>
+          <div className="flex-1">
+            <h3 className="font-headline font-bold text-lg text-on-surface leading-tight">
+              {sosActive ? 'SOS Active — Help is coming' : "You're safe"}
+            </h3>
+            <p className="text-on-surface-variant text-sm font-body">
+              {recordingStatus || (sosActive ? 'Alert sent to contacts & emergency services' : 'All systems normal')}
+            </p>
+          </div>
+          {recording && (
+            <div className="flex items-center gap-1.5">
+              <span className="w-3 h-3 bg-error rounded-full animate-pulse"></span>
+              <span className="text-error text-xs font-bold uppercase">REC</span>
+            </div>
+          )}
+        </section>
+
+        {/* SOS Hero Section */}
+        <section className="flex flex-col items-center justify-center py-8 relative">
+          <div className={`absolute w-64 h-64 bg-gradient-to-br from-primary to-tertiary rounded-full blur-[60px] transition-opacity duration-500 ${sosActive ? 'opacity-30 animate-pulse' : 'opacity-10'}`}></div>
+          
+          {sosActive ? (
+            /* STOP SOS Button */
+            <button 
+              onClick={() => { setSosActive(false); stopVideoLoop(); }}
+              className="relative w-[140px] h-[140px] rounded-full bg-surface-container-highest border-4 border-error flex items-center justify-center transition-transform duration-300 select-none active:scale-90"
+            >
+              <span className="material-symbols-outlined text-error text-5xl" style={{ fontVariationSettings: "'FILL' 1" }}>stop_circle</span>
+            </button>
+          ) : (
+            /* Double-tap to trigger SOS */
+            <button 
+              onClick={handleSOSTap}
+              className="relative w-[140px] h-[140px] rounded-full bg-gradient-to-br from-[#FF8D8A] to-[#FF794B] flex items-center justify-center sos-glow transition-transform duration-300 select-none active:scale-90"
+            >
+              <span className="font-headline text-[36px] font-extrabold text-on-surface tracking-wider">SOS</span>
+            </button>
+          )}
+          
+          <p className="mt-6 text-on-surface-variant font-body text-sm font-medium">
+            {sosActive ? (recording ? '📹 Recording evidence...' : '🚨 Tap stop to deactivate') : 'Double-tap to activate'}
+          </p>
+        </section>
+
+        {/* Quick Actions Bento */}
+        <section className="grid grid-cols-3 gap-3">
+          <Link to="/locationSharing" className="glass-card aspect-square rounded-lg flex flex-col items-center justify-center p-4 hover:bg-white/10 transition-colors">
+            <span className="material-symbols-outlined text-secondary text-2xl mb-2">navigation</span>
+            <span className="text-[10px] font-bold text-on-surface text-center uppercase tracking-wider">Start Journey</span>
+          </Link>
+          <button 
+            onClick={() => setShowHelplines(true)}
+            className="glass-card aspect-square rounded-lg flex flex-col items-center justify-center p-4 hover:bg-white/10 transition-colors"
+          >
+            <span className="material-symbols-outlined text-secondary text-2xl mb-2">emergency</span>
+            <span className="text-[10px] font-bold text-on-surface text-center uppercase tracking-wider">Emergency</span>
+          </button>
+          <Link to="/helpSection" className="glass-card aspect-square rounded-lg flex flex-col items-center justify-center p-4 hover:bg-white/10 transition-colors">
+            <span className="material-symbols-outlined text-secondary text-2xl mb-2">chat</span>
+            <span className="text-[10px] font-bold text-on-surface text-center uppercase tracking-wider">Safety Chat</span>
+          </Link>
+        </section>
+
+        {/* Your Circle */}
+        <section className="space-y-4">
+          <h3 className="font-headline font-bold text-lg px-2">Your Circle</h3>
+          <div className="flex gap-4 overflow-x-auto hide-scrollbar pb-2 px-2">
+            <Link to="/addContacts" className="flex-shrink-0 w-14 h-14 rounded-full border-2 border-dashed border-outline-variant flex items-center justify-center hover:bg-white/5 transition-colors">
+              <span className="material-symbols-outlined text-outline">add</span>
+            </Link>
+            {contacts.length > 0 ? contacts.map((contact, i) => (
+              <div key={contact.id || i} className="relative flex-shrink-0">
+                <div className="w-14 h-14 rounded-full bg-surface-container-highest flex items-center justify-center text-primary font-bold text-xl border border-outline-variant/15">
+                  {(contact.name || 'U').substring(0, 2).toUpperCase()}
+                </div>
+                <div className="absolute bottom-0 right-0 w-4 h-4 bg-[#34D399] border-2 border-background rounded-full"></div>
               </div>
-              <span className="text-[10px] text-[#64748B] mt-1">Location</span>
-            </div>
+            )) : (
+              <p className="text-on-surface-variant text-sm self-center">Add trusted contacts</p>
+            )}
+          </div>
+        </section>
 
-            <div className="flex flex-col items-center min-w-0">
-              <button
-                onClick={handleSOSButtonClick}
-                className={`text-white p-4 rounded-full font-bold text-sm shadow-lg transition-colors ${isRecording ? "bg-[#991B1B] hover:bg-[#7F1D1D]" : "bg-[#EF4444] hover:bg-[#DC2626] shadow-red-500/30"
-                  }`}
-              >
-                {isRecording ? "Stop" : "SOS"}
-              </button>
-              <span className="text-[10px] text-[#64748B] mt-1">Emergency</span>
-            </div>
-
-            <div className="flex flex-col items-center min-w-0">
-              <div
-                className="bg-[#6C3CE1] text-white p-2.5 rounded-xl cursor-pointer hover:bg-[#5B31C7] transition-colors"
-                onClick={handleHelplineButtonClick}
-              >
-                <Phone className="w-5 h-5" />
+        {/* Quick Helplines */}
+        <section className="space-y-4">
+          <h3 className="font-headline font-bold text-lg px-2">Emergency Helplines</h3>
+          <div className="grid grid-cols-2 gap-3">
+            <button onClick={() => window.open('tel:112')} className="glass-card rounded-lg p-4 flex items-center gap-3 hover:bg-white/10 transition-colors">
+              <span className="material-symbols-outlined text-error">emergency</span>
+              <div>
+                <p className="font-headline font-semibold text-on-surface text-sm">112</p>
+                <p className="text-on-surface-variant text-xs">Emergency</p>
               </div>
-              <span className="text-[10px] text-[#64748B] mt-1">Helpline</span>
-            </div>
+            </button>
+            <button onClick={() => window.open('tel:1091')} className="glass-card rounded-lg p-4 flex items-center gap-3 hover:bg-white/10 transition-colors">
+              <span className="material-symbols-outlined text-secondary">support_agent</span>
+              <div>
+                <p className="font-headline font-semibold text-on-surface text-sm">1091</p>
+                <p className="text-on-surface-variant text-xs">Women Helpline</p>
+              </div>
+            </button>
+          </div>
+        </section>
+      </main>
 
-            <div className="flex flex-col items-center min-w-0">
-              <button
-                onClick={handleAlert}
-                className="bg-[#F59E0B] text-white p-2.5 rounded-xl cursor-pointer hover:bg-[#D97706] transition-colors"
-              >
-                <FaBell className="w-5 h-5" />
+      {/* Emergency Helplines Bottom Sheet */}
+      {showHelplines && (
+        <div className="fixed inset-0 z-[100] flex items-end justify-center">
+          <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setShowHelplines(false)}></div>
+          <div className="relative w-full max-w-lg bg-surface-container-low rounded-t-2xl border-t border-white/10 shadow-2xl animate-fadeIn max-h-[75vh] flex flex-col">
+            <div className="flex justify-center pt-4 pb-2">
+              <div className="w-10 h-1 rounded-full bg-outline-variant/40"></div>
+            </div>
+            <div className="flex items-center justify-between px-6 pb-4">
+              <h3 className="font-headline text-lg font-bold text-on-surface">Emergency Helplines</h3>
+              <button onClick={() => setShowHelplines(false)} className="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center">
+                <span className="material-symbols-outlined text-on-surface-variant text-lg">close</span>
               </button>
-              <span className="text-[10px] text-[#64748B] mt-1">Alert</span>
+            </div>
+            <div className="overflow-y-auto px-4 pb-8 space-y-2">
+              {[
+                { name: 'National Emergency', number: '112', icon: 'emergency', color: 'text-error' },
+                { name: 'Police', number: '100', icon: 'local_police', color: 'text-primary' },
+                { name: 'Women Helpline', number: '1091', icon: 'support_agent', color: 'text-secondary' },
+                { name: 'Domestic Abuse', number: '181', icon: 'shield', color: 'text-secondary' },
+                { name: 'Ambulance', number: '102', icon: 'emergency', color: 'text-error' },
+                { name: 'Fire', number: '101', icon: 'local_fire_department', color: 'text-tertiary' },
+                { name: 'Child Helpline', number: '1098', icon: 'child_care', color: 'text-primary' },
+                { name: 'Road Accident', number: '1073', icon: 'car_crash', color: 'text-error' },
+              ].map((h, i) => (
+                <button
+                  key={i}
+                  onClick={() => window.open(`tel:${h.number}`)}
+                  className="w-full glass-card rounded-lg p-4 flex items-center gap-4 hover:bg-white/5 transition-colors active:scale-[0.98]"
+                >
+                  <div className="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center flex-shrink-0">
+                    <span className={`material-symbols-outlined ${h.color}`}>{h.icon}</span>
+                  </div>
+                  <div className="flex-1 text-left">
+                    <p className="text-on-surface font-medium text-sm">{h.name}</p>
+                    <p className="text-on-surface-variant text-xs">{h.number}</p>
+                  </div>
+                  <div className="w-9 h-9 rounded-full bg-[#34D399]/20 flex items-center justify-center flex-shrink-0">
+                    <span className="material-symbols-outlined text-[#34D399] text-lg">call</span>
+                  </div>
+                </button>
+              ))}
             </div>
           </div>
         </div>
-      </div>
-      <SahayyaChat />
+      )}
+
+      <BottomNavBar />
     </div>
   );
-}
+};
+
+export default HomeMain;

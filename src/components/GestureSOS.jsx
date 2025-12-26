@@ -6,6 +6,7 @@ import { Geolocation } from "@capacitor/geolocation";
 import { Motion } from "@capacitor/motion";
 import { database } from "../firebase"; // Import Firebase database
 import { ref, push } from "firebase/database";
+import NavBar from "./Navbar";
 
 const IGestureSOS = () => {
   const [shakeCount, setShakeCount] = useState(0);
@@ -109,45 +110,48 @@ const IGestureSOS = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] flex flex-col items-center justify-center p-6">
-      <div className="w-full max-w-md space-y-6">
-        <h2 className="text-2xl font-bold text-[#1E293B] text-center mb-8">Emergency Alert System</h2>
+    <div className="min-h-screen bg-[#F8FAFC]">
+      <NavBar />
+      <div className="pt-16 flex flex-col items-center justify-center p-6" style={{ minHeight: 'calc(100vh - 64px)' }}>
+        <div className="w-full max-w-md space-y-6">
+          <h2 className="text-2xl font-bold text-[#1E293B] text-center mb-8">Emergency Alert System</h2>
 
-        <div className="text-center">
-          <button
-            onClick={handleSOSButtonClick}
-            className="px-12 py-6 rounded-full bg-[#EF4444] hover:bg-[#DC2626] text-white font-bold text-xl shadow-lg shadow-red-500/30 active:scale-95 transition-all"
-          >
-            SOS
-          </button>
-          <p className="text-sm text-[#64748B] mt-4">
-            Tap SOS or shake your device 4 times to trigger emergency alert
-          </p>
-        </div>
+          <div className="text-center">
+            <button
+              onClick={handleSOSButtonClick}
+              className="px-12 py-6 rounded-full bg-[#EF4444] hover:bg-[#DC2626] text-white font-bold text-xl shadow-lg shadow-red-500/30 active:scale-95 transition-all"
+            >
+              SOS
+            </button>
+            <p className="text-sm text-[#64748B] mt-4">
+              Tap SOS or shake your device 4 times to trigger emergency alert
+            </p>
+          </div>
 
-        <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-sm">
-          <h3 className="font-semibold text-base text-[#1E293B] mb-4">Emergency Contacts:</h3>
-          <div className="space-y-2">
-            {emergencyContacts.length > 0 ? (
-              emergencyContacts.map((contact, index) => (
-                <div key={index} className="p-3 bg-[#F8FAFC] rounded-xl border border-[#E2E8F0]">
-                  <span className="text-sm font-medium text-[#1E293B]">{contact}</span>
+          <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-sm">
+            <h3 className="font-semibold text-base text-[#1E293B] mb-4">Emergency Contacts:</h3>
+            <div className="space-y-2">
+              {emergencyContacts.length > 0 ? (
+                emergencyContacts.map((contact, index) => (
+                  <div key={index} className="p-3 bg-[#F8FAFC] rounded-xl border border-[#E2E8F0]">
+                    <span className="text-sm font-medium text-[#1E293B]">{contact}</span>
+                  </div>
+                ))
+              ) : (
+                <div className="text-center py-6">
+                  <p className="text-sm text-[#64748B] mb-1">No contacts added yet.</p>
+                  <p className="text-xs text-[#94A3B8]">Add emergency contacts to receive alerts</p>
                 </div>
-              ))
-            ) : (
-              <div className="text-center py-6">
-                <p className="text-sm text-[#64748B] mb-1">No contacts added yet.</p>
-                <p className="text-xs text-[#94A3B8]">Add emergency contacts to receive alerts</p>
-              </div>
-            )}
+              )}
+            </div>
           </div>
-        </div>
 
-        {shakeCount > 0 && (
-          <div className="bg-[#FEF3C7] border border-[#F59E0B]/30 text-[#92400E] px-4 py-3 rounded-xl">
-            <p className="text-sm">Shake detected: {shakeCount}/4</p>
-          </div>
-        )}
+          {shakeCount > 0 && (
+            <div className="bg-[#FEF3C7] border border-[#F59E0B]/30 text-[#92400E] px-4 py-3 rounded-xl">
+              <p className="text-sm">Shake detected: {shakeCount}/4</p>
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );

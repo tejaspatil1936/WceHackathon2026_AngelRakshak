@@ -29,8 +29,7 @@ import Profile from "../components/Profile";
 import SafetyTips from "../components/SafetyTip";
 import SettingSection from "../components/SettingSection"
 import HelpSection from "../components/HelpSection"
-
-
+import DeviationAlert from "../components/DeviationAlert"
 
 function AppRouter() {
   return (
@@ -66,6 +65,7 @@ function AppRouter() {
       <Route path="/helpSection" element={<HelpSection />} />
       <Route path="/iAlertBell" element={<IAlertBell />} />
       <Route path="/settingSection" element={<SettingSection />} />
+      <Route path="/deviation-alert" element={<DeviationAlert />} />
 
     </Routes>
   );

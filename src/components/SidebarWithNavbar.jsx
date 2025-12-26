@@ -31,7 +31,7 @@ const SidebarWithNavbar = () => {
       {/* Navbar */}
       <div className="bg-white border-b border-[#E2E8F0] p-4 flex justify-between items-center fixed top-0 left-0 w-full z-50">
         <div className="text-xl font-bold text-[#1E293B]">
-          Sahayya
+          Angel Rakshak
         </div>
 
         <div
