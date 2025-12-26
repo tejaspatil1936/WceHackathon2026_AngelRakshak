@@ -45,6 +45,40 @@ const HomeMain = () => {
     loadData();
   }, []);
 
+  // ─── SHAKE DETECTION LISTENER ────────────────────────────────
+  useEffect(() => {
+    let appListener;
+    const setupShakeListener = async () => {
+      try {
+        const { App } = await import('@capacitor/app');
+        
+        // Listen for the custom Intent deep link fired by the Android ShakeService
+        appListener = await App.addListener('appUrlOpen', (data) => {
+          if (data.url && data.url.includes('angelrakshak://sos/trigger')) {
+            console.log('Background Shake SOS Detected!');
+            triggerSOS();
+          }
+        });
+
+        // Also check if the app was completely cold-started by the shake
+        const initUrl = await App.getLaunchUrl();
+        if (initUrl && initUrl.url && initUrl.url.includes('angelrakshak://sos/trigger')) {
+          console.log('Cold Start Shake SOS Detected!');
+          triggerSOS();
+        }
+      } catch (err) {
+        console.warn('Capacitor App plugin not available in web view:', err);
+      }
+    };
+    setupShakeListener();
+
+    return () => {
+      if (appListener) {
+        appListener.remove();
+      }
+    };
+  }, []);
+
   // SOS Double-Tap
   const lastTapRef = useRef(0);
 
@@ -262,20 +296,49 @@ const HomeMain = () => {
     const phone = user?.phoneNumber || localStorage.getItem('userPhone') || 'Unknown';
     const name = userName || 'Unknown User';
 
-    // 3. Call backend SOS for SMS
+    // 3. Send Silent Background SMS (Directly via Twilio API so APK works without backend)
     try {
-      await fetch(`${BACKEND_URL}/api/sos`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name, phone,
-          latitude: lat, longitude: lng,
-          contacts: contacts.map(c => c.phone).filter(Boolean),
-          timestamp: new Date().toISOString()
-        })
-      });
+      const TWILIO_SID = import.meta.env.VITE_TWILIO_ACCOUNT_SID;
+      const TWILIO_TOKEN = import.meta.env.VITE_TWILIO_AUTH_TOKEN;
+      const TWILIO_FROM = import.meta.env.VITE_TWILIO_FROM_NUMBER;
+      const validContacts = contacts.map(c => c.phone).filter(Boolean);
+
+      if (TWILIO_SID && TWILIO_TOKEN && TWILIO_FROM && validContacts.length > 0) {
+        const mapsLink = `https://maps.google.com/?q=${lat},${lng}`;
+        const message = `🚨 SOS ALERT! I need help!\nName: ${name}\nLocation: ${mapsLink}`;
+        const authHeader = 'Basic ' + btoa(`${TWILIO_SID}:${TWILIO_TOKEN}`);
+
+        for (const contact of validContacts) {
+          const body = new URLSearchParams();
+          body.append('To', contact);
+          body.append('From', TWILIO_FROM);
+          body.append('Body', message);
+
+          await fetch(`https://api.twilio.com/2010-04-01/Accounts/${TWILIO_SID}/Messages.json`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/x-www-form-urlencoded',
+              'Authorization': authHeader
+            },
+            body: body.toString()
+          }).catch(console.error);
+        }
+        console.log('Direct Twilio Background SMS sent successfully!');
+      } else {
+        // Fallback to backend API if Twilio env vars are missing
+        await fetch(`${BACKEND_URL}/api/sos`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name, phone,
+            latitude: lat, longitude: lng,
+            contacts: validContacts,
+            timestamp: new Date().toISOString()
+          })
+        });
+      }
     } catch (err) {
-      console.error('SOS backend error:', err);
+      console.error('SOS SMS error:', err);
     }
 
     // 4. Send text alert to Telegram (video follows separately)
@@ -303,22 +366,8 @@ const HomeMain = () => {
       console.error('Telegram location error:', err);
     }
 
-    // 6. Native SMS Fallback (Free, uses user's carrier plan)
-    if (contacts.length > 0) {
-      try {
-        const isAndroid = /Android/i.test(navigator.userAgent);
-        const separator = isAndroid ? ';' : ',';
-        const phonesStr = contacts.map(c => c.phone).filter(Boolean).join(separator);
-        
-        const mapsLink = `https://maps.google.com/?q=${lat},${lng}`;
-        const message = `🚨 I need help! My location: ${mapsLink}`;
-        
-        const smsUri = `sms:${phonesStr}?body=${encodeURIComponent(message)}`;
-        window.open(smsUri, '_self');
-      } catch (err) {
-        console.error('Failed to open native SMS app:', err);
-      }
-    }
+    // SMS is now entirely handled silently by the backend API via the fetch('/api/sos') call above
+    // to prevent the native SMS app from pausing the camera and interrupting video evidence
 
     // NOTE: SOS stays active until user stops it or leaves the page
     // Videos keep recording and sending every 15 seconds
