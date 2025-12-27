@@ -16,6 +16,7 @@ const HomeMain = () => {
   const [recording, setRecording] = useState(false);
   const [recordingStatus, setRecordingStatus] = useState('');
   const [showHelplines, setShowHelplines] = useState(false);
+  const [evidenceProof, setEvidenceProof] = useState(null); // { txHash, ipfsUrl }
   const mediaRecorderRef = useRef(null);
   const videoChunksRef = useRef([]);
   const streamRef = useRef(null);
@@ -184,7 +185,11 @@ const HomeMain = () => {
 
       // Send to Telegram
       if (blob.size > 0) {
-        await sendVideoToTelegram(blob, ext);
+        // First upload to backend for blockchain anchoring
+        const anchorData = await uploadAndAnchorEvidence(blob, ext);
+        
+        // Then send to Telegram including blockchain proof if available
+        await sendVideoToTelegram(blob, ext, anchorData);
       }
 
       // Start next clip if SOS is still active
@@ -222,7 +227,39 @@ const HomeMain = () => {
     setRecordingStatus('');
   };
 
-  const sendVideoToTelegram = async (blob, ext = 'webm') => {
+  const uploadAndAnchorEvidence = async (blob, ext) => {
+    try {
+      setRecordingStatus('⛓️ Anchoring to Blockchain...');
+      const formData = new FormData();
+      formData.append('file', blob, `evidence_${Date.now()}.${ext}`);
+      
+      const pos = await new Promise((res) => 
+        navigator.geolocation.getCurrentPosition(res, () => res({ coords: { latitude: 0, longitude: 0 } }), { timeout: 3000 })
+      );
+      
+      formData.append('lat', pos.coords.latitude.toString());
+      formData.append('lng', pos.coords.longitude.toString());
+      formData.append('type', '1'); // 1 = Video
+
+      const res = await fetch(`${BACKEND_URL}/api/evidence/upload-and-anchor`, {
+        method: 'POST',
+        body: formData
+      });
+      
+      const data = await res.json();
+      if (data.success) {
+        console.log('Blockchain proof generated:', data.txHash);
+        const proof = { txHash: data.txHash, ipfsUrl: data.gatewayUrl };
+        setEvidenceProof(proof);
+        return proof;
+      }
+    } catch (err) {
+      console.error('Anchoring failed:', err);
+    }
+    return null;
+  };
+
+  const sendVideoToTelegram = async (blob, ext = 'webm', proof = null) => {
     if (!TELEGRAM_BOT_TOKEN) {
       console.error('No Telegram bot token');
       return;
@@ -244,12 +281,34 @@ const HomeMain = () => {
       } catch (e) {}
 
       const mapsLink = `https://maps.google.com/?q=${lat},${lng}`;
-      const caption = `🚨 SOS VIDEO EVIDENCE 🚨\n\nName: ${name}\nPhone: ${phone}\nLocation: ${mapsLink}\nTime: ${new Date().toLocaleString()}`;
+      const timeStr = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' });
+      
+      let caption = `🚨 **SOS EMERGENCY ALERT** 🚨\n`;
+      caption += `━━━━━━━━━━━━━━━━━━━━\n`;
+      caption += `👤 **NAME:** ${name}\n`;
+      caption += `📞 **PHONE:** ${phone}\n`;
+      caption += `📍 **LOCATION:** ${mapsLink}\n`;
+      caption += `⏰ **TIME:** ${timeStr}\n\n`;
+
+      if (proof?.txHash) {
+        caption += `🛡️ **BLOCKCHAIN ANCHORED EVIDENCE**\n`;
+        caption += `━━━━━━━━━━━━━━━━━━━━\n`;
+        caption += `The evidence for this SOS has been immutably recorded on the **Polygon Blockchain**.\n\n`;
+        caption += `🔗 **TX HASH:**\n\`${proof.txHash}\`\n\n`;
+        caption += `📑 **VERIFY ON EXPLORER:**\nhttps://amoy.polygonscan.com/tx/${proof.txHash}\n\n`;
+      }
+      
+      if (proof?.ipfsUrl) {
+        caption += `📦 **IPFS STORAGE:**\n${proof.ipfsUrl}\n\n`;
+      }
+
+      caption += `*Verified by Angel Rakshak Protocol*`;
 
       const formData = new FormData();
       formData.append('chat_id', TELEGRAM_CHAT_ID);
       formData.append('video', blob, `sos_evidence.${ext}`);
       formData.append('caption', caption);
+      formData.append('parse_mode', 'Markdown'); // Enable markdown for pro look
       formData.append('supports_streaming', 'true');
 
       const res = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendVideo`, {
@@ -422,15 +481,47 @@ const HomeMain = () => {
           <div className={`absolute w-64 h-64 bg-gradient-to-br from-primary to-tertiary rounded-full blur-[60px] transition-opacity duration-500 ${sosActive ? 'opacity-30 animate-pulse' : 'opacity-10'}`}></div>
           
           {sosActive ? (
-            /* STOP SOS Button */
-            <button 
-              onClick={() => { setSosActive(false); stopVideoLoop(); }}
-              className="relative w-[140px] h-[140px] rounded-full bg-surface-container-highest border-4 border-error flex items-center justify-center transition-transform duration-300 select-none active:scale-90"
-            >
-              <span className="material-symbols-outlined text-error text-5xl" style={{ fontVariationSettings: "'FILL' 1" }}>stop_circle</span>
-            </button>
+            <div className="flex flex-col items-center w-full px-6">
+              {evidenceProof && (
+                <div className="mb-6 p-5 bg-gradient-to-br from-purple-500/30 to-blue-500/20 border border-purple-500/40 rounded-3xl backdrop-blur-2xl animate__animated animate__fadeInDown w-full">
+                  <div className="flex items-center gap-4 mb-3">
+                    <div className="p-2.5 bg-gradient-to-tr from-purple-600 to-indigo-600 rounded-xl shadow-lg shadow-purple-500/20">
+                      <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04a11.357 11.357 0 00-1.026 7.948c.639 3.42 3.744 6.127 7.354 6.66a11.862 11.862 0 005.918 0c3.61-0.533 6.715-3.24 7.354-6.66a11.358 11.358 0 00-1.026-7.948z" />
+                      </svg>
+                    </div>
+                    <div>
+                      <h3 className="text-white font-black text-sm uppercase tracking-tighter">Blockchain Verified</h3>
+                      <p className="text-purple-200/80 text-[10px] font-medium tracking-wide">Secured via ERC-4337 Protcol</p>
+                    </div>
+                  </div>
+                  <div className="grid gap-2">
+                    {evidenceProof.txHash && (
+                      <div className="flex flex-col gap-1">
+                        <span className="text-white/40 text-[9px] font-bold uppercase ml-1">Evidence Hash</span>
+                        <a 
+                          href={`https://amoy.polygonscan.com/tx/${evidenceProof.txHash}`} 
+                          target="_blank" 
+                          rel="noopener noreferrer"
+                          className="flex items-center justify-between text-white/90 text-[10px] bg-black/40 hover:bg-black/60 transition-all p-3 rounded-xl border border-white/5 group"
+                        >
+                          <span className="truncate max-w-[180px] font-mono">{evidenceProof.txHash}</span>
+                          <span className="material-symbols-outlined text-xs text-purple-400 group-hover:translate-x-0.5 transition-transform">open_in_new</span>
+                        </a>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              )}
+
+              <button 
+                onClick={() => { setSosActive(false); stopVideoLoop(); }}
+                className="relative w-[140px] h-[140px] rounded-full bg-surface-container-highest border-4 border-error flex items-center justify-center transition-transform duration-300 select-none active:scale-90"
+              >
+                <span className="material-symbols-outlined text-error text-5xl" style={{ fontVariationSettings: "'FILL' 1" }}>stop_circle</span>
+              </button>
+            </div>
           ) : (
-            /* Double-tap to trigger SOS */
             <button 
               onClick={handleSOSTap}
               className="relative w-[140px] h-[140px] rounded-full bg-gradient-to-br from-[#FF8D8A] to-[#FF794B] flex items-center justify-center sos-glow transition-transform duration-300 select-none active:scale-90"
