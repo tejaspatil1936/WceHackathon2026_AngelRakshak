@@ -17,6 +17,27 @@ app.get('/health', (req, res) => {
   res.json({ status: 'ok', message: 'Backend is running' });
 });
 
-app.listen(PORT, () => {
-  console.log(`🚀 SOS Backend running on http://localhost:${PORT}`);
+const os = require('os');
+const getIPs = () => {
+  const interfaces = os.networkInterfaces();
+  const ips = [];
+  for (const name of Object.keys(interfaces)) {
+    for (const iface of interfaces[name]) {
+      if (iface.family === 'IPv4' && !iface.internal) {
+        ips.push(iface.address);
+      }
+    }
+  }
+  return ips;
+};
+
+app.listen(PORT, '0.0.0.0', () => {
+  const ips = getIPs();
+  console.log(`\n🚀 SOS Backend is ACTIVE and VISIBLE on your network!`);
+  console.log(`-------------------------------------------------`);
+  ips.forEach(ip => console.log(`👉 http://${ip}:${PORT}`));
+  console.log(`-------------------------------------------------\n`);
+  console.log(`If your phone cannot connect, ensure:`);
+  console.log(`1. Both are on the SAME WiFi network.`);
+  console.log(`2. Your firewall allows port ${PORT} (run: sudo ufw allow ${PORT}/tcp)`);
 });

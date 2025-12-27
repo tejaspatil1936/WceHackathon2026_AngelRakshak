@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">women-safety-app</string>
-    <string name="title_activity_main">women-safety-app</string>
+    <string name="app_name">Angel Rakshak</string>
+    <string name="title_activity_main">Angel Rakshak</string>
     <string name="package_name">com.women_safety_app.www</string>
     <string name="custom_url_scheme">com.women_safety_app.www</string>
 </resources>

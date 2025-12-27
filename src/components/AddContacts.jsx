@@ -113,7 +113,7 @@ const AddContacts = () => {
         </div>
       </header>
 
-      <main className="pt-24 px-6 space-y-10 animate-fadeIn">
+      <main className="px-6 space-y-10 animate-fadeIn">
         {/* Priority Section */}
         {priorityContacts.length > 0 && (
           <section className="space-y-6">

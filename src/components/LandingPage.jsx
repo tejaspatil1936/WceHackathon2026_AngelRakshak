@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import logo from '../assets/logo.png';
 
 const LandingPage = () => {
   return (
@@ -12,14 +13,8 @@ const LandingPage = () => {
         {/* Top Section: Branding */}
         <div className="flex flex-col items-center space-y-6 mt-12 w-full">
           {/* App Logo Component */}
-          <div className="relative flex items-center justify-center w-[80px] h-[80px] rounded-full lavender-gradient shadow-[0_0_40px_rgba(168,140,251,0.25)] animate-zoomInOut">
-            <span className="material-symbols-outlined text-on-secondary text-4xl" style={{ fontVariationSettings: "'FILL' 1" }}>shield</span>
-            {/* Heartbeat line visual placeholder */}
-            <div className="absolute bottom-4 w-10 h-3 opacity-60">
-              <svg fill="none" viewBox="0 0 40 12" xmlns="http://www.w3.org/2000/svg">
-                <path d="M0 6H8L12 2L16 10L20 6H40" stroke="white" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2"></path>
-              </svg>
-            </div>
+          <div className="relative flex items-center justify-center w-[120px] h-[120px] rounded-full bg-white/5 shadow-[0_0_60px_rgba(255,141,138,0.2)] animate-zoomInOut border border-white/10 overflow-hidden">
+            <img src={logo} alt="Angel Rakshak Logo" className="w-[80%] h-[80%] object-contain" />
           </div>
           <div className="text-center space-y-2">
             <h1 className="font-headline text-4xl font-extrabold tracking-tight text-on-surface">Angel Rakshak</h1>

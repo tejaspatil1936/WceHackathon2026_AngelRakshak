@@ -1,12 +1,32 @@
-
-// import from 'react'; // Explicitly import React
-import { BrowserRouter as Router } from "react-router-dom";
+import { useEffect } from "react";
+import { BrowserRouter as Router, useNavigate } from "react-router-dom";
 import AppRouter from "./router/AppRouter.jsx";
+import { App as CapApp } from "@capacitor/app";
+
+function AppContent() {
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const backListener = CapApp.addListener('backButton', ({ canGoBack }) => {
+      if (canGoBack) {
+        window.history.back();
+      } else {
+        CapApp.exitApp();
+      }
+    });
+
+    return () => {
+      backListener.then(l => l.remove());
+    };
+  }, []);
+
+  return <AppRouter />;
+}
 
 function App() {
   return (
     <Router>
-      <AppRouter />
+      <AppContent />
     </Router>
   );
 }

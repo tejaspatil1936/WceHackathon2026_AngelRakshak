@@ -452,7 +452,7 @@ const HomeMain = () => {
         </Link>
       </header>
 
-      <main className="px-5 space-y-8 mt-24 animate-fadeIn">
+      <main className="px-5 space-y-8 animate-fadeIn">
         {/* Safety Status Card */}
         <section className={`glass-card rounded-lg p-6 flex items-center gap-5 transition-all duration-500 ${sosActive ? 'border-2 border-error shadow-[0_0_30px_rgba(213,61,24,0.3)]' : ''}`}>
           <div className={`w-12 h-12 rounded-full flex items-center justify-center ${sosActive ? 'bg-error/20' : 'bg-[#34D399]/20'}`}>
