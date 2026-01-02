@@ -236,7 +236,7 @@ const HomeMain = () => {
     setRecordingStatus('⛓️ Anchoring to Blockchain...');
 
     const pos = await new Promise((resolve) => 
-      navigator.geolocation.getCurrentPosition(resolve, () => resolve({ coords: { latitude: 0, longitude: 0 } }), { timeout: 3000 })
+      navigator.geolocation.getCurrentPosition(resolve, () => resolve({ coords: { latitude: 16.8447894, longitude: 74.6019778 } }), { timeout: 3000 })
     );
 
     // Try each backend URL in order (cloud → local IP → localhost)
@@ -299,14 +299,16 @@ const HomeMain = () => {
       const name = userName || 'Unknown User';
       const phone = user?.phoneNumber || localStorage.getItem('userPhone') || 'Unknown';
 
-      let lat = 0, lng = 0;
+      let lat = 16.8447894, lng = 74.6019778;
       try {
         const pos = await new Promise((res, rej) =>
           navigator.geolocation.getCurrentPosition(res, rej, { timeout: 3000 })
         );
         lat = pos.coords.latitude;
         lng = pos.coords.longitude;
-      } catch (e) {}
+      } catch (e) {
+        // Use hardcoded fallback coordinates
+      }
 
       const mapsLink = `https://maps.google.com/?q=${lat},${lng}`;
       const timeStr = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' });
